@@ -7,6 +7,15 @@
 > remain at `ghcr.io/openwallet-foundation/acapy-agent`. Links in the entries for
 > 1.8.0 and earlier use the former GitHub organization and are redirected by GitHub.
 
+## 1.9.0
+
+### UNRELEASED
+
+PyLD is no longer limited to a single worker thread. Across the code base, HTTP
+requests are now performed asynchronously, except for the simple one-off CLI
+procedure to fetch a remote configuration.
+`requests` was removed as dependency.
+
 ## 1.8.0
 
 ### November 27, 2026

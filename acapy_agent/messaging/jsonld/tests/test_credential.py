@@ -24,7 +24,7 @@ from .document_loader import custom_document_loader
 
 
 class OfflineDocumentLoader(DocumentLoader):
-    def _load_http_document(self, url: str, options: dict):
+    async def _load_http_document(self, url: str, options: dict):
         return custom_document_loader(url, options)
 
 
