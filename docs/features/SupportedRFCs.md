@@ -1,12 +1,12 @@
-# Aries AIP, Protocols, Credential Formats, and Other Capabilities Supported in ACA-Py
+# Protocols, Aries Interop Profiles, Credential Formats, and Other Capabilities Supported in ACA-Py
 
 This document provides a summary of the adherence of ACA-Py to the [Aries Interop
 Profiles](https://github.com/decentralized-identity/aries-rfcs/tree/main/concepts/0302-aries-interop-profile),
 and an overview of the ACA-Py feature set. This document is
 manually updated and as such, may not be up to date with the most recent release of
 ACA-Py or the repository `main` branch. Reminders (and PRs!) to update this page are
-welcome! If you have any questions, please contact us on the #aries channel on
-[OpenWallet Foundation Discord](https://discord.gg/openwallet-foundation) or through an issue in this repo.
+welcome! If you have any questions, please contact us on the #aca-py channel on
+[LF Decentralized Trust Discord](https://discord.lfdecentralizedtrust.org) or through an issue in this repo.
 
 **Last Update**: 2026-11-27, Release 1.8.0
 
@@ -15,7 +15,7 @@ welcome! If you have any questions, please contact us on the #aries channel on
 
 ## AIP Support and Interoperability
 
-See the [Aries Agent Test Harness](https://github.com/openwallet-foundation/owl-agent-test-harness) and the
+See the [Interop Test Harness](https://github.com/digital-credential-frameworks/interop-test-harness) and the
 [Aries Interoperability Status](https://aries-interop.info) for daily interoperability test run results between
 ACA-Py and other decentralized trust Frameworks and Agents.
 
@@ -31,15 +31,15 @@ A summary of the Aries Interop Profiles and Aries RFCs supported in ACA-Py can b
 | Platform   |     Supported      | Notes                                                                                                                      |
 | ---------- | :----------------: | -------------------------------------------------------------------------------------------------------------------------- |
 | Server     | :white_check_mark: |                                                                                                                            |
-| Kubernetes | :white_check_mark: | An [ACA-Py Helm Chart] is available in the [OWF Helm Chart] repository.                            |
-| Docker     | :white_check_mark: | Official docker images are published to the GitHub  container repository at [https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent](https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent). |
+| Kubernetes | :white_check_mark: | An [ACA-Py Helm Chart] is available in the [DCF Helm Chart] repository.                            |
+| Docker     | :white_check_mark: | Official docker images are published to the GitHub  container repository at [https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent](https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent). |
 | Desktop    |     :warning:      | Could be run as a local service on the computer                                                                            |
 | iOS        |        :x:         |                                                                                                                            |
 | Android    |        :x:         |                                                                                                                            |
 | Browser    |        :x:         |                                                                                                                            |
 
-[ACA-Py Helm Chart]: https://github.com/openwallet-foundation/helm-charts/tree/main/charts/acapy
-[OWF Helm Chart]: https://github.com/openwallet-foundation/helm-charts
+[ACA-Py Helm Chart]: https://github.com/digital-credential-frameworks/helm-charts/tree/main/charts/acapy
+[DCF Helm Chart]: https://github.com/digital-credential-frameworks/helm-charts
 
 ## Agent Types
 
@@ -48,20 +48,20 @@ A summary of the Aries Interop Profiles and Aries RFCs supported in ACA-Py can b
 | Issuer   | :white_check_mark:        |            |
 | Holder   | :white_check_mark:        |            |
 | Verifier | :white_check_mark:        |            |
-| Mediator Service | :white_check_mark:        | See the [didcomm-mediator-service](https://github.com/openwallet-foundation/didcomm-mediator-service), a pre-configured, production ready Aries Mediator Service based on a released version of ACA-Py. |
+| Mediator Service | :white_check_mark:        | See the [didcomm-mediator-service](https://github.com/digital-credential-frameworks/didcomm-mediator-service), a pre-configured, production ready DIDComm Mediator Service based on a released version of ACA-Py. |
 | Mediator Client | :white_check_mark: | |
 | Indy Transaction Author | :white_check_mark:        |    |
 | Indy Transaction Endorser | :white_check_mark:  | |
-| Indy Endorser Service | :white_check_mark:        | See the [acapy-endorser-service](https://github.com/openwallet-foundation/acapy-endorser-service), a pre-configured, production ready Aries Endorser Service based on a released version of ACA-Py. |
+| Indy Endorser Service | :white_check_mark:        | See the [acapy-endorser-service](https://github.com/digital-credential-frameworks/acapy-endorser-service), a pre-configured, production ready Endorser Service based on a released version of ACA-Py. |
 
 ## Credential Types
 
 | Credential Type | Supported | Notes |
 | --- | :--: | -- |
-| [Hyperledger AnonCreds] | :white_check_mark: | Includes full issue VC, present proof, and revoke VC support. |
-| [W3C Verifiable Credentials Data Model](https://www.w3.org/TR/vc-data-model/) | :white_check_mark: | Supports JSON-LD Data Integrity Proof Credentials using the `Ed25519Signature2018`, `EcdsaSecp256r1Signature2019`, `BbsBlsSignature2020` and `BbsBlsSignatureProof2020` signature suites.<br><br>Supports the [DIF Presentation Exchange](https://identity.foundation/presentation-exchange/) data format for presentation requests and presentation submissions.<br><br>Work currently underway to add support for [Hyperledger AnonCreds] in W3C VC JSON-LD Format |
+| [AnonCreds] | :white_check_mark: | Includes full issue VC, present proof, and revoke VC support. |
+| [W3C Verifiable Credentials Data Model](https://www.w3.org/TR/vc-data-model/) | :white_check_mark: | Supports JSON-LD Data Integrity Proof Credentials using the `Ed25519Signature2018`, `EcdsaSecp256r1Signature2019`, `BbsBlsSignature2020` and `BbsBlsSignatureProof2020` signature suites.<br><br>Supports the [DIF Presentation Exchange](https://identity.foundation/presentation-exchange/) data format for presentation requests and presentation submissions.<br><br>Work currently underway to add support for [AnonCreds] in W3C VC JSON-LD Format |
 
-[Hyperledger AnonCreds]: https://www.lfdecentralizedtrust.org/projects/anoncreds
+[AnonCreds]: https://www.lfdecentralizedtrust.org/projects/anoncreds
 
 ## DID Methods
 
@@ -84,16 +84,16 @@ A summary of the Aries Interop Profiles and Aries RFCs supported in ACA-Py can b
 
 | Secure Storage Types | Supported | Notes |
 | --- | :--: | -- |
-| [Askar] | :white_check_mark: | Askar provides secure storage and cryptography support, replacing the former "indy-wallet" component. When using Askar (via the `--wallet-type askar` startup parameter), credential handling functionality is by [CredX](https://github.com/hyperledger/indy-shared-rs) (AnonCreds) and [Indy VDR](https://github.com/hyperledger/indy-vdr) (Indy ledger interactions). |
-| [Askar]-AnonCreds | :white_check_mark: | Recommended - When using Askar/AnonCreds (via the `--wallet-type askar-anoncreds` startup parameter), AnonCreds credential handling functionality is by [AnonCreds RS](https://github.com/hyperledger/anoncreds-rs). All key management and ACA-Py storage is managed by Askar.|
-| [Kanon]-AnonCreds | :white_check_mark: | Recommended - When using Kanon/AnonCreds (via the `--wallet-type kanon-anoncreds` startup parameter), AnonCreds credential handling functionality is by [AnonCreds RS](https://github.com/hyperledger/anoncreds-rs). All key management is handled by Askar, and all other ACA-Py storage is managed by [Kanon] and the selected database management system. With [Kanon], data is encrypted at rest using the database management system's handling.|
-| [Indy SDK](https://github.com/hyperledger/indy-sdk/tree/main/docs/design/003-wallet-storage) | :x: | **Removed in ACA-Py Release 1.0.0rc5** |
+| [Askar] | :white_check_mark: | Askar provides secure storage and cryptography support, replacing the former "indy-wallet" component. When using Askar (via the `--wallet-type askar` startup parameter), credential handling functionality is by [CredX](https://github.com/hyperledger-indy/indy-shared-rs) (AnonCreds) and [Indy VDR](https://github.com/hyperledger-indy/indy-vdr) (Indy ledger interactions). |
+| [Askar]-AnonCreds | :white_check_mark: | Recommended - When using Askar/AnonCreds (via the `--wallet-type askar-anoncreds` startup parameter), AnonCreds credential handling functionality is by [AnonCreds RS](https://github.com/anoncreds/anoncreds-rs). All key management and ACA-Py storage is managed by Askar.|
+| [Kanon]-AnonCreds | :white_check_mark: | Recommended - When using Kanon/AnonCreds (via the `--wallet-type kanon-anoncreds` startup parameter), AnonCreds credential handling functionality is by [AnonCreds RS](https://github.com/anoncreds/anoncreds-rs). All key management is handled by Askar, and all other ACA-Py storage is managed by [Kanon] and the selected database management system. With [Kanon], data is encrypted at rest using the database management system's handling.|
+| [Indy SDK](https://github.com/hyperledger-indy/indy-sdk/tree/main/docs/design/003-wallet-storage) | :x: | **Removed in ACA-Py Release 1.0.0rc5** |
 
 > Existing deployments using the [Indy SDK] **MUST** transition to [Askar] and related components as soon as possible. See the [Indy SDK to Askar Migration Guide] for guidance.
 
-[Askar]: https://github.com/openwallet-foundation/askar
+[Askar]: https://github.com/digital-credential-frameworks/askar
 [Kanon]: https://aca-py.org/latest/features/KanonStorage/
-[Indy SDK]: https://github.com/hyperledger/indy-sdk/tree/main/docs/design/003-wallet-storage
+[Indy SDK]: https://github.com/hyperledger-indy/indy-sdk/tree/main/docs/design/003-wallet-storage
 
 ## Miscellaneous Features
 
@@ -104,7 +104,7 @@ A summary of the Aries Interop Profiles and Aries RFCs supported in ACA-Py can b
 | Invitations using public did     | :white_check_mark:        |         |
 | Invitations using peer dids supporting connection reuse     | :white_check_mark:        |         |
 | Implicit pickup of messages in role of mediator | :white_check_mark:        |         |
-| [Revocable AnonCreds Credentials](https://github.com/hyperledger/indy-hipe/tree/main/text/0011-cred-revocation) | :white_check_mark:        |         |
+| [Revocable AnonCreds Credentials](https://github.com/hyperledger-indy/indy-hipe/tree/main/text/0011-cred-revocation) | :white_check_mark:        |         |
 | Multi-Tenancy      | :white_check_mark:        | [Multi-tenant Documentation] |
 | Multi-Tenant Management | :white_check_mark: | The [Traction] open source project from BC Gov is a layer on top of ACA-Py that enables the easy management of ACA-Py tenants, with an Administrative UI ("The Innkeeper") and a Tenant UI for using ACA-Py in a web UI (setting up, issuing, holding and verifying credentials) |
 | Connection-less (non OOB protocol / AIP 1.0)               | :white_check_mark:        | Only for issue credential and present proof          |

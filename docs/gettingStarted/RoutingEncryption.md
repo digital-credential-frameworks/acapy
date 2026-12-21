@@ -1,6 +1,6 @@
 # Deeper Dive: DIDComm Message Routing and Encryption
 
-Many Aries edge agents do not directly receive messages from a peer edge agent - they have agents in between that route messages to them. This is done for many reasons, such as:
+Many edge agents do not directly receive messages from a peer edge agent - they have agents in between that route messages to them. This is done for many reasons, such as:
 
 - The agent is on a mobile device that does not have a persistent connection and so uses a cloud agent.
 - The person does not want to allow correlation of their agent across relationships and so they use a shared, common endpoint (e.g. `https://agents-R-Us.ca`) that they are "hidden in a crowd".

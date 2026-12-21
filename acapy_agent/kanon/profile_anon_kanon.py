@@ -1,4 +1,4 @@
-"""Manage Aries-Askar profile interaction."""
+"""Manage Askar profile interaction."""
 
 import asyncio
 import logging
@@ -366,7 +366,7 @@ class KanonAnonCredsProfileSession(ProfileSession):
 
 
 class KanonAnonProfileManager(ProfileManager):
-    """Manager for Aries-Askar stores."""
+    """Manager for Askar stores."""
 
     async def provision(
         self, context: InjectionContext, config: Mapping[str, Any] = None

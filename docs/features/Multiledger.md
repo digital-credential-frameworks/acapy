@@ -211,4 +211,4 @@ These changes are made here:
 
 ## Known Issues
 
-- When in multi-ledger mode and switching ledgers (e.g.: the agent is registered on Ledger A and has published its DID there, and now wants to "move" to Ledger B) there is an [issue](https://github.com/openwallet-foundation/acapy/issues/2473) that will cause the registration to the new ledger to fail.
+- When in multi-ledger mode and switching ledgers (e.g.: the agent is registered on Ledger A and has published its DID there, and now wants to "move" to Ledger B) there is an [issue](https://github.com/digital-credential-frameworks/acapy/issues/2473) that will cause the registration to the new ledger to fail.

@@ -1,5 +1,5 @@
 @RFC0160
-Feature: RFC 0160 Aries agent connection functions
+Feature: RFC 0160 agent connection functions
 
    @T001-RFC0160
    Scenario Outline: establish a connection between two agents

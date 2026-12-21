@@ -228,7 +228,7 @@ class TestPluginInstaller(TestCase):
         installer = PluginInstaller()
         result = installer._get_plugin_source("webvh")
         self.assertIn(
-            "git+https://github.com/openwallet-foundation/acapy-plugins", result
+            "git+https://github.com/digital-credential-frameworks/acapy-plugins", result
         )
         self.assertIn(f"@{__version__}#subdirectory=webvh", result)
 

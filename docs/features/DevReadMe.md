@@ -1,6 +1,6 @@
 # Developer's Read Me for ACA-Py <!-- omit in toc -->
 
-See the [README](../../README.md) for details about this repository and information about how the Aries Cloud Agent - Python fits into the Aries project and relates to Indy.
+See the [README](../../README.md) for details about this repository and information about how ACA-Py fits into Digital Credential Frameworks and relates to Indy.
 
 ## Table of Contents <!-- omit in toc -->
 
@@ -23,17 +23,17 @@ See the [README](../../README.md) for details about this repository and informat
   - [Running Locally](#running-locally)
   - [Logging](#logging)
   - [Running Tests](#running-tests)
-  - [Running Aries Agent Test Harness Tests](#running-aries-agent-test-harness-tests)
+  - [Running Interop Test Harness Tests](#running-interop-test-harness-tests)
 - [Development Workflow](#development-workflow)
 - [Publishing Releases](#publishing-releases)
 - [Dynamic Injection of Services](#dynamic-injection-of-services)
 
 ## Introduction
 
-ACA-Py is a configurable, extensible, non-mobile Aries agent that implements an easy way for developers to build decentralized identity services that use verifiable credentials.
+ACA-Py is a configurable, extensible, non-mobile DIDComm agent that implements an easy way for developers to build decentralized identity services that use verifiable credentials.
 
 The information on this page assumes you are developer with a background in
-decentralized identity, Aries, DID Methods, and verifiable credentials,
+decentralized identity, DIDComm, DID Methods, and verifiable credentials,
 especially AnonCreds. If you aren't familiar with those concepts and projects,
 please use our [Getting Started Guide](../gettingStarted/README.md)
 to learn more.
@@ -60,7 +60,7 @@ variable:
 
 For a comprehensive list of all arguments, argument groups, CLI args, and their environment variable equivalents, please
 see
-the [argparse.py](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/config/argparse.py)
+the [argparse.py](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/config/argparse.py)
 file.
 
 
@@ -137,7 +137,7 @@ aca-py start    --inbound-transport http 0.0.0.0 8000 \
                 --outbound-transport http
 ```
 
-ACA-Py ships with both inbound and outbound transport drivers for `http` and `ws` (websockets). Additional transport drivers can be added as pluggable implementations. See the existing implementations in the [transports module](https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/transport) for getting started on adding a new transport.
+ACA-Py ships with both inbound and outbound transport drivers for `http` and `ws` (websockets). Additional transport drivers can be added as pluggable implementations. See the existing implementations in the [transports module](https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/transport) for getting started on adding a new transport.
 
 Most configuration parameters are provided to the agent at startup. Refer to the `Running` sections above for details on listing the available command line parameters.
 
@@ -242,20 +242,20 @@ To run specific tests pass parameters as defined by [pytest](https://docs.pytest
 ./scripts/run_tests acapy_agent/protocols/connections
 ```
 
-### Running Aries Agent Test Harness Tests
+### Running Interop Test Harness Tests
 
-You can run a full suite of integration tests using the [Aries Agent Test Harness (AATH)](https://github.com/openwallet-foundation/owl-agent-test-harness).
+You can run a full suite of integration tests using the [Interop Test Harness (AATH)](https://github.com/digital-credential-frameworks/interop-test-harness).
 
 Check out and run AATH tests as follows (this tests the aca-py `main` branch):
 
 ```bash
-git clone https://github.com/openwallet-foundation/owl-agent-test-harness.git
-cd aries-agent-test-harness
+git clone https://github.com/digital-credential-frameworks/interop-test-harness.git
+cd interop-test-harness
 ./manage build -a acapy-main
 ./manage run -d acapy-main -t @AcceptanceTest -t ~@wip
 ```
 
-The `manage` script is described in detail [here](https://github.com/openwallet-foundation/owl-agent-test-harness#the-manage-bash-script), including how to modify the AATH code to run the tests against your aca-py repo/branch.
+The `manage` script is described in detail [here](https://github.com/digital-credential-frameworks/interop-test-harness#the-manage-bash-script), including how to modify the AATH code to run the tests against your aca-py repo/branch.
 
 ## Development Workflow
 

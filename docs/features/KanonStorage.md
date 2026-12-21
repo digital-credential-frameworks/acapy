@@ -2,7 +2,7 @@
 
 ## Concepts
 
-Kanon Storage is a normalized approach to secure data storage for ACA-Py that introduces an additional component that complements the existing Askar Aries solution. While Askar provides robust field-level encryption and secure storage for ACA-Py, it currently has limitations when it comes to the choice of database providers for large-scale, server-side deployments and lacks an interface to support report generation.
+Kanon Storage is a normalized approach to secure data storage for ACA-Py that introduces an additional component that complements the existing Askar solution. While Askar provides robust field-level encryption and secure storage for ACA-Py, it currently has limitations when it comes to the choice of database providers for large-scale, server-side deployments and lacks an interface to support report generation.
 
 Kanon Storage addresses these gaps by introducing a component designed to work alongside Askar. This new component offers support for multiple enterprise-grade database providers, including cloud-based solutions. It also leverages cloud-native encryption capabilities, providing flexibility with options for encryption at rest and field-level encryption that can be turned on or off based on specific security requirements.
 
@@ -19,9 +19,9 @@ Furthermore, the DB Store also introduces new functions such as
 
 The existing Wallet Query Language (WQL) module is a custom-built tool that provides a unified approach to querying data across various database systems. It accepts JSON input and translates it into database-specific query statements.
 
-It’s important for the new database module to support the existing WQL because it plays a central role in the Aries ecosystem, as it is the language/protocol currently used to communicate with the storage layer.
+It’s important for the new database module to support the existing WQL because it plays a central role in the ACA-Py ecosystem, as it is the language/protocol currently used to communicate with the storage layer.
 
-In order for ACA-Py and other tools in the Aries ecosystem to use the new storage module without code changes, our proposal is to leverage and enhance the current WQL design and rebuild it. The enhancement will be able to easily extend WQL’s functionality to support multiple database-specific query encoders. 
+In order for ACA-Py and other tools in the ACA-Py ecosystem to use the new storage module without code changes, our proposal is to leverage and enhance the current WQL design and rebuild it. The enhancement will be able to easily extend WQL’s functionality to support multiple database-specific query encoders. 
 
 The new extended encoders are able to support the following query types:
 - Key-value pair table structure (Generic)

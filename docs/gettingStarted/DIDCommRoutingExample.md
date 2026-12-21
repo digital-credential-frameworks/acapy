@@ -5,7 +5,7 @@ the vast majority of the work is already done for you if you are just using ACA-
 
 We'll start with the Alice and Bob example from the [Cross Domain Messaging](https://github.com/decentralized-identity/aries-rfcs/tree/main/concepts/0094-cross-domain-messaging) Aries RFC.
 
-![Cross Domain Messaging Example](https://raw.githubusercontent.com/hyperledger/aries-rfcs/main/concepts/0094-cross-domain-messaging/domains.jpg "Cross Domain Messaging Example")
+![Cross Domain Messaging Example](https://raw.githubusercontent.com/decentralized-identity/aries-rfcs/main/concepts/0094-cross-domain-messaging/domains.jpg "Cross Domain Messaging Example")
 
 What are the DIDs involved, what's in their DIDDocs, and what communications are happening between the agents as the connections are made?
 

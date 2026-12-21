@@ -1,6 +1,6 @@
 # Supporting AnonCreds in W3C VC/VP Formats in ACA-Py
 
-This design proposes to extend the ACA-PY to support Hyperledger AnonCreds credentials and presentations in the W3C Verifiable Credentials (VC) and Verifiable Presentations (VP) Format. The aim is to transition from the legacy AnonCreds format specified in Aries-Legacy-Method to the W3C VC format.
+This design proposes to extend the ACA-PY to support AnonCreds credentials and presentations in the W3C Verifiable Credentials (VC) and Verifiable Presentations (VP) Format. The aim is to transition from the legacy AnonCreds format specified in Aries-Legacy-Method to the W3C VC format.
 
 ## Overview
 
@@ -56,7 +56,7 @@ On receiving an [RFC 0510 DIF Presentation Exchange] `request` message, a holder
 
 ## Issues to consider
 
-- If and how the W3C VC Format attachments for the Issue Credential V2.0 and Present Proof V2 Aries DIDComm Protocols should be used when using AnonCreds W3C VC Format credentials. Anticipated triggers:
+- If and how the W3C VC Format attachments for the Issue Credential V2.0 and Present Proof V2 DIDComm Protocols should be used when using AnonCreds W3C VC Format credentials. Anticipated triggers:
   - An Issuer Controller invokes the Admin API to trigger an Issue Credential v2.0 protocol instance such that the [RFC 0809 VC-DI] will be used.
   - A Holder receives an Issue Credential v2.0 `offer` message with an [RFC 0809 VC-DI] attachment.
   - A Verifier initiates a Present Proof v2.0 protocol instance with an [RFC 0510 DIF Presentation Exchange] that can be satisfied by AnonCreds VCs held by the holder.
@@ -79,7 +79,7 @@ It appears that the issue and presentation sides can be approached independently
 
 1. Update Admin API endpoints to initiate an Issue Credential v2.0 protocol to issue an AnonCreds credential in W3C VC format using [RFC 0809 VC-DI] format attachments.
 2. Add support for the [RFC 0809 VC-DI] message attachment formats.
-   1. Should the attachment format be made pluggable as part of this? From the maintainers: _If we did make it pluggable, [this](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/messages/cred_format.py#L23) would be the point where that would take place. Since these values are hard coded, it is not pluggable currently, as noted. I've been dissatisfied with how this particular piece works for a while. I think making it pluggable, if done right, could help clean it up nicely. A plugin would then define their own implementation of [V20CredFormatHandler](https://github.com/openwallet-foundation/acapy/protocols/issue_credential/v2_0/formats/handler.py#L28). (@dbluhm)_
+   1. Should the attachment format be made pluggable as part of this? From the maintainers: _If we did make it pluggable, [this](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/messages/cred_format.py#L23) would be the point where that would take place. Since these values are hard coded, it is not pluggable currently, as noted. I've been dissatisfied with how this particular piece works for a while. I think making it pluggable, if done right, could help clean it up nicely. A plugin would then define their own implementation of [V20CredFormatHandler](https://github.com/digital-credential-frameworks/acapy/protocols/issue_credential/v2_0/formats/handler.py#L28). (@dbluhm)_
 3. Update the v2.0 Issue Credential protocol handler to support a "[RFC 0809 VC-DI] mode" such that when a protocol instance starts with that format, it continues with it until completion, supporting issuing AnonCreds credentials in the process. This includes both the sending and receiving of all protocol message types.
 
 #### Present Proof
@@ -92,44 +92,44 @@ It appears that the issue and presentation sides can be approached independently
 
 ### What are the functions we are going to wrap?
 
-After thoroughly reviewing upcoming changes from [anoncreds-rs PR273](https://github.com/hyperledger/anoncreds-rs/pull/273), the classes or `AnoncredsObject` impacted by changes are as follows:
+After thoroughly reviewing upcoming changes from [anoncreds-rs PR273](https://github.com/anoncreds/anoncreds-rs/pull/273), the classes or `AnoncredsObject` impacted by changes are as follows:
 
-[W3CCredential](https://github.com/hyperledger/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R424)
+[W3CCredential](https://github.com/anoncreds/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R424)
 
 - class methods (`create`, `load`)
 - instance methods (`process`, `to_legacy`, `add_non_anoncreds_integrity_proof`, `set_id`, `set_subject_id`, `add_context`, `add_type`)
 - class properties (`schema_id`, `cred_def_id`, `rev_reg_id`, `rev_reg_index`)
 - bindings functions (`create_w3c_credential`, `process_w3c_credential`, `_object_from_json`, `_object_get_attribute`, `w3c_credential_add_non_anoncreds_integrity_proof`, `w3c_credential_set_id`, `w3c_credential_set_subject_id`, `w3c_credential_add_context`, `w3c_credential_add_type`)
 
-[W3CPresentation](https://github.com/hyperledger/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R791)
+[W3CPresentation](https://github.com/anoncreds/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R791)
 
 - class methods (`create`, `load`)
 - instance methods (`verify`)
 - bindings functions (`create_w3c_presentation`, `_object_from_json`, `verify_w3c_presentation`)
 
-They will be added to [\_\_init\_\_.py](https://github.com/hyperledger/anoncreds-rs/blob/main/wrappers/python/anoncreds/__init__.py) as additional exports of AnoncredsObject.
+They will be added to [\_\_init\_\_.py](https://github.com/anoncreds/anoncreds-rs/blob/main/wrappers/python/anoncreds/__init__.py) as additional exports of AnoncredsObject.
 
 We also have to consider which classes or anoncreds objects have been modified
 
-The classes modified according to the same [PR](https://github.com/hyperledger/anoncreds-rs/pull/273) mentioned above are:
+The classes modified according to the same [PR](https://github.com/anoncreds/anoncreds-rs/pull/273) mentioned above are:
 
-[Credential](https://github.com/hyperledger/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R402)
+[Credential](https://github.com/anoncreds/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R402)
 
 - added class methods (`from_w3c`)
 - added instance methods (`to_w3c`)
 - added bindings functions (`credential_from_w3c`, `credential_to_w3c`)
 
-[PresentCredential](https://github.com/hyperledger/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R603)
+[PresentCredential](https://github.com/anoncreds/anoncreds-rs/pull/273/files#diff-6f8cbd34bbd373240b6af81f159177023c05b074b63c7757fc6b3796a66ee240R603)
 
 - modified instance methods (`_get_entry`, `add_attributes`, `add_predicates`)
 
 #### Creating a W3C VC credential from credential definition, and issuing and presenting it as is
 
-The issuance, presentation and verification of legacy anoncreds are implemented in this [./acapy_agent/anoncreds](https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/anoncreds) directory. Therefore, we will also start from there.
+The issuance, presentation and verification of legacy anoncreds are implemented in this [./acapy_agent/anoncreds](https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/anoncreds) directory. Therefore, we will also start from there.
 
-Let us navigate these implementation examples through the respective processes of the concerning agents - **Issuer** and **Holder** as described in [https://github.com/hyperledger/anoncreds-rs/blob/main/README.md](https://github.com/hyperledger/anoncreds-rs/blob/main/README.md).
+Let us navigate these implementation examples through the respective processes of the concerning agents - **Issuer** and **Holder** as described in [https://github.com/anoncreds/anoncreds-rs/blob/main/README.md](https://github.com/anoncreds/anoncreds-rs/blob/main/README.md).
 We will proceed through the following processes in comparison with the legacy anoncreds implementations while watching out for signature differences between the two.
-Looking at the [/anoncreds/issuer.py](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/issuer.py) file, from `AnonCredsIssuer` class:
+Looking at the [/anoncreds/issuer.py](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/issuer.py) file, from `AnonCredsIssuer` class:
 
 Create VC_DI Credential Offer
 
@@ -376,7 +376,7 @@ Doing so would allow us to be more independent in defining the schema suited for
 
 ### Admin API Attachments
 
-To make sure that once an endpoint has been called to trigger the `Issue Credential` flow in `0809 W3C_DI attachment formats` the subsequent endpoints also follow this format, we can keep track of this [ATTACHMENT_FORMAT](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/message_types.py#L41-L59) dictionary with the proposed `VC_DI` format.
+To make sure that once an endpoint has been called to trigger the `Issue Credential` flow in `0809 W3C_DI attachment formats` the subsequent endpoints also follow this format, we can keep track of this [ATTACHMENT_FORMAT](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/message_types.py#L41-L59) dictionary with the proposed `VC_DI` format.
 
 ```python
 # Format specifications
@@ -404,18 +404,18 @@ ATTACHMENT_FORMAT = {
 }
 ```
 
-And this [\_formats_filter](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L442-L461) function takes care of keeping the attachment formats uniform across the iteration of the flow. We can see this function gets called in:
+And this [\_formats_filter](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L442-L461) function takes care of keeping the attachment formats uniform across the iteration of the flow. We can see this function gets called in:
 
-- [\_create_free_offer](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L877) function that gets called in the handler function of `/issue-credential-2.0/send-offer` route (in addition to other offer routes)
-- [credential_exchange_send_free_request](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L1229) handler function of `/issue-credential-2.0/send-request` route
-- [credential_exchange_create](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L630) handler function of `/issue-credential-2.0/create` route
-- [credential_exchange_send](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L721) handler function of `/issue-credential-2.0/send` route
+- [\_create_free_offer](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L877) function that gets called in the handler function of `/issue-credential-2.0/send-offer` route (in addition to other offer routes)
+- [credential_exchange_send_free_request](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L1229) handler function of `/issue-credential-2.0/send-request` route
+- [credential_exchange_create](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L630) handler function of `/issue-credential-2.0/create` route
+- [credential_exchange_send](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/issue_credential/v2_0/routes.py#L721) handler function of `/issue-credential-2.0/send` route
 
-The same goes for [ATTACHMENT_FORMAT](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/message_types.py#L33-L47) of `Present Proof` flow. In this case, DIF Presentation Exchange formats in these [test vectors](https://github.com/TimoGlastra/anoncreds-w3c-test-vectors/tree/main/test-vectors) that are influenced by [RFC 0510 DIF Presentation Exchange](https://github.com/decentralized-identity/aries-rfcs/blob/main/features/0510-dif-pres-exch-attach/README.md) will be implemented. Here, the [\_formats_attach](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L403-L422) function is the key for the same purpose above. It gets called in:
+The same goes for [ATTACHMENT_FORMAT](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/message_types.py#L33-L47) of `Present Proof` flow. In this case, DIF Presentation Exchange formats in these [test vectors](https://github.com/TimoGlastra/anoncreds-w3c-test-vectors/tree/main/test-vectors) that are influenced by [RFC 0510 DIF Presentation Exchange](https://github.com/decentralized-identity/aries-rfcs/blob/main/features/0510-dif-pres-exch-attach/README.md) will be implemented. Here, the [\_formats_attach](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L403-L422) function is the key for the same purpose above. It gets called in:
 
-- [present_proof_send_proposal](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L833) handler function of `/present-proof-2.0/send-proposal` route
-- [present_proof_create_request](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L916) handler function of `/present-proof-2.0/create-request` route
-- [present_proof_send_free_request](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L998) handler function of `/present-proof-2.0/send-request` route
+- [present_proof_send_proposal](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L833) handler function of `/present-proof-2.0/send-proposal` route
+- [present_proof_create_request](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L916) handler function of `/present-proof-2.0/create-request` route
+- [present_proof_send_free_request](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/protocols/present_proof/v2_0/routes.py#L998) handler function of `/present-proof-2.0/send-request` route
 
 #### Credential Exchange Admin Routes
 
@@ -608,7 +608,7 @@ Storing a credential in the wallet is somewhat dependent on the kinds of metadat
 
 One of the questions we need to answer is whether the preferred approach is to modify the existing store credential function so that any credential type is a valid input, or whether there should be a special function just for storing W3C credentials.
 
-We will duplicate this [store_credential](https://github.com/openwallet-foundation/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/holder.py#L175) function and modify it:
+We will duplicate this [store_credential](https://github.com/digital-credential-frameworks/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/holder.py#L175) function and modify it:
 
 ```python
 async def store_w3c_credential(...) {
@@ -637,7 +637,7 @@ Only one of the signature types (CL) is allowed in the AnonCreds format, so if a
 
 ### Compatibility with AFJ: how can we make sure that we are compatible?
 
-We will write a test for the Aries Agent Test Framework that issues a W3C VC instead of an AnonCreds credential, and then run that test where one of the agents is ACA-PY and the other is based on AFJ -- and vice versa. Also write a test where a W3C VC is presented after an AnonCreds issuance, and run it with the two roles played by the two different agents. This is a simple approach, but if the tests pass, this should eliminate almost all risk of incompatibility.
+We will write a test for the Interop Test Harness that issues a W3C VC instead of an AnonCreds credential, and then run that test where one of the agents is ACA-PY and the other is based on AFJ -- and vice versa. Also write a test where a W3C VC is presented after an AnonCreds issuance, and run it with the two roles played by the two different agents. This is a simple approach, but if the tests pass, this should eliminate almost all risk of incompatibility.
 
 ### Will we introduce new dependencies, and what is risky or easy?
 
@@ -647,7 +647,7 @@ If AFJ lags behind in delivering equivalent functionality, we may not be able to
 
 ### Where should the new issuance code go?
 
-So the [vc](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/vc) directory contains code to verify vc's, is this a logical place to add the code for issuance?
+So the [vc](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/vc) directory contains code to verify vc's, is this a logical place to add the code for issuance?
 
 ### What do we call the new things? Flexcreds? or just W3C_xxx
 

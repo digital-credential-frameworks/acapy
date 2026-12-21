@@ -380,12 +380,12 @@ class LoggingConfigurator:
                     "Aries RFC 0036: Issue Credential 1.0 has been removed "
                     "from ACA-Py core. To continue using this protocol, "
                     "enable the issue-credential plugin from "
-                    "https://github.com/openwallet-foundation/acapy-plugins"
+                    "https://github.com/digital-credential-frameworks/acapy-plugins"
                 )
                 banner.hr()
                 banner.print(
                     "Aries RFC 0037: Present Proof 1.0 has been removed "
                     "from ACA-Py core. To continue using this protocol, "
                     "enable the present-proof plugin from "
-                    "https://github.com/openwallet-foundation/acapy-plugins"
+                    "https://github.com/digital-credential-frameworks/acapy-plugins"
                 )

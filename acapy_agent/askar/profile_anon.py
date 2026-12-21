@@ -1,4 +1,4 @@
-"""Manage Aries-Askar profile interaction."""
+"""Manage Askar profile interaction."""
 
 import asyncio
 import logging
@@ -28,7 +28,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class AskarAnonCredsProfile(Profile):
-    """Provide access to Aries-Askar profile interaction methods."""
+    """Provide access to Askar profile interaction methods."""
 
     BACKEND_NAME = "askar-anoncreds"
     TEST_PROFILE_NAME = "test-profile"
@@ -271,7 +271,7 @@ class AskarAnonCredsProfileSession(ProfileSession):
 
 
 class AskarAnonProfileManager(ProfileManager):
-    """Manager for Aries-Askar stores."""
+    """Manager for Askar stores."""
 
     async def provision(
         self, context: InjectionContext, config: Mapping[str, Any] = None

@@ -647,7 +647,7 @@ def post_process_routes(app: web.Application) -> None:
             "description": "AnonCreds revocation registry management",
             "externalDocs": {
                 "description": "Overview",
-                "url": "https://github.com/hyperledger/indy-hipe/tree/master/text/0011-cred-revocation",
+                "url": "https://github.com/hyperledger-indy/indy-hipe/tree/main/text/0011-cred-revocation",
             },
         }
     )

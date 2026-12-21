@@ -7,7 +7,8 @@
 #    WARNING -- does a `git checkout -- docs` so you will lose any others changes you make!!!
 
 if [[ "$1" == "clean" ]]; then
-  rm -f docs/CHANGELOG.md \
+  rm -f docs/ACA-Py-OWF-Project-Mapping.md \
+        docs/CHANGELOG.md \
         docs/CODE_OF_CONDUCT.md \
         docs/CONTRIBUTING.md \
         docs/MAINTAINERS.md \
