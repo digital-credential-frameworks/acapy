@@ -1,7 +1,10 @@
-# ACA-Py Code of Conduct Policy
+# Code of Conduct
 
-The ACA-Py project uses the [LF Europe Code of Conduct], which can be found by clicking "Code of Conduct" in the table of contents of the [LF Europe Policies] PDF document.
+This repository is part of [Digital Credential
+Frameworks](https://github.com/digital-credential-frameworks) (DCF), an LF
+Decentralized Trust (LFDT) project, and follows the [LF Decentralized Trust Code
+of Conduct]. That document includes how to report an incident.
 
-[LF Europe Policies]: https://www.linuxfoundation.org/hubfs/lfeu_policies_exhibitb_051024b.pdf?hsLang=en
+[LF Decentralized Trust Code of Conduct]: https://lf-decentralized-trust.github.io/governance/governing-documents/code-of-conduct/
 
 Let's all be good to one another!

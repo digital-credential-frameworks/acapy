@@ -57,9 +57,9 @@ The output should look like this -- which matches what is needed in [CHANGELOG.m
 
 ```text
 
-  - Only change interop testing fork on pull requests [\#3218](https://github.com/openwallet-foundation/acapy/pull/3218) [jamshale](https://github.com/jamshale)
-  - Remove the RC from the versions table [\#3213](https://github.com/openwallet-foundation/acapy/pull/3213) [swcurran](https://github.com/swcurran)
-  - Feature multikey management [\#3246](https://github.com/openwallet-foundation/acapy/pull/3246) [PatStLouis](https://github.com/PatStLouis)
+  - Only change interop testing fork on pull requests [\#3218](https://github.com/digital-credential-frameworks/acapy/pull/3218) [jamshale](https://github.com/jamshale)
+  - Remove the RC from the versions table [\#3213](https://github.com/digital-credential-frameworks/acapy/pull/3213) [swcurran](https://github.com/swcurran)
+  - Feature multikey management [\#3246](https://github.com/digital-credential-frameworks/acapy/pull/3246) [PatStLouis](https://github.com/PatStLouis)
 
 ```
 
@@ -73,7 +73,7 @@ Once you have the list of PRs:
 
 ```text
 - Dependabot PRs
-  - [List of Dependabot PRs in this release](https://github.com/openwallet-foundation/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A2024-08-16..2024-09-16+author%3Aapp%2Fdependabot+)
+  - [List of Dependabot PRs in this release](https://github.com/digital-credential-frameworks/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A2024-08-16..2024-09-16+author%3Aapp%2Fdependabot+)
 ```
 
 - Check the dates in the `dependabot` URL to make sure the full period between the previous non-RC release to the date of the non-RC release you are preparing.
@@ -141,16 +141,16 @@ For the build test, the RTD Sphinx theme needs to be added to the docker image, 
 11. Immediately after the PR is merged, create a new GitHub tag representing the
    version. The tag name and title of the release should be the same as the
    version in
-   [pyproject.toml](https://github.com/openwallet-foundation/acapy/tree/main/pyproject.toml).
+   [pyproject.toml](https://github.com/digital-credential-frameworks/acapy/tree/main/pyproject.toml).
    Use the "Generate Release Notes" capability to get a sequential listing of
    the PRs in the release, to complement the manually curated Changelog. Verify
    on PyPi that the version is published.
 
 12. New images for the release are automatically published by the GitHubAction
    Workflow: [publish.yml]. The action is triggered when a release is tagged, so
-   no manual action is needed. Images are published in the [OpenWallet
-   Foundation Package Repository under
-   acapy-agent](https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged).
+   no manual action is needed. Images are published in the [Digital
+   Credential Frameworks Package Repository under
+   acapy-agent](https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged).
 
    **Image Tagging Strategy:**
    
@@ -186,7 +186,7 @@ For the build test, the RTD Sphinx theme needs to be added to the docker image, 
    Additional information about that process and some related maintenance
    activities that are needed from time to time can be found in the [Managing the ACA-Py Documentation Site] document.
 
-[publish.yml]: https://github.com/openwallet-foundation/acapy/blob/main/.github/workflows/publish.yml
+[publish.yml]: https://github.com/digital-credential-frameworks/acapy/blob/main/.github/workflows/publish.yml
 
 13. When a new release is tagged, create a new branch at the same commit with
     the branch name in the format `docs-v<version>`, for example, `docs-v1.6.3`.
@@ -198,7 +198,7 @@ For the build test, the RTD Sphinx theme needs to be added to the docker image, 
     publishing process and some related maintenance activities that are needed
     from time to time can be found in the [Managing the ACA-Py Documentation Site] document.
 
-[publish-docs]: https://github.com/openwallet-foundation/acapy/blob/main/.github/workflows/publish-docs.yml
+[publish-docs]: https://github.com/digital-credential-frameworks/acapy/blob/main/.github/workflows/publish-docs.yml
 [Managing the ACA-Py Documentation Site]: Managing-ACA-Py-Doc-Site.md
 [https://aca-py.org]: https://aca-py.org
 

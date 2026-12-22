@@ -1,4 +1,4 @@
-Feature: RFC 0454 Aries agent present proof
+Feature: RFC 0454 agent present proof
 
    @T001-RFC0454
    Scenario Outline: Present Proof where the prover does not propose a presentation of the proof and is acknowledged

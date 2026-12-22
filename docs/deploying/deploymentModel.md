@@ -12,7 +12,7 @@ Most developers will configure a "black box" instance of the ACA-Py. They need t
 
 Note: the ACA-Py agent is designed to be stateless, persisting connection and protocol state to storage (such as Postgres database). As such, agents can be deployed to support horizontal scaling as necessary. Controllers can also be implemented to support horizontal scaling.
 
-The sections below detail the internals of the ACA-Py and it's configurable elements, and the conceptual elements of a controller. There is no "Aries controller" repo to fork, as it is essentially just a web app. There are demos of using the elements in this repo, and several sample applications that you can use to get started on your on controller.
+The sections below detail the internals of the ACA-Py and it's configurable elements, and the conceptual elements of a controller. There is no "ACA-Py controller" repo to fork, as it is essentially just a web app. There are demos of using the elements in this repo, and several sample applications that you can use to get started on your on controller.
 
 ## ACA-Py
 

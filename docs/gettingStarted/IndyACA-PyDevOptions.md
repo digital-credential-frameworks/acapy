@@ -8,11 +8,11 @@ In the following, we go through the layers from the top of the stack to the bott
 
 ## Building Decentralized Identity Applications
 
-If you just want to build enterprise applications on top of the decentralized identity-related Hyperledger projects, you can start with building cloud-based controller apps using any language you want, and deploying your code with an instance of the code in the [ACA-Py repository](https://github.com/openwallet-foundation/acapy).
+If you just want to build enterprise applications on top of the decentralized identity-related LF Decentralized Trust projects, you can start with building cloud-based controller apps using any language you want, and deploying your code with an instance of the code in the [ACA-Py repository](https://github.com/digital-credential-frameworks/acapy).
 
-If you want to build a mobile agent, there are open source options available, including [Bifold Wallet](https://github.com/openwallet-foundation/bifold-wallet), which is built on [Credo-TS](https://github.com/openwallet-foundation/credo-ts). Both are OpenWallet Projects.
+If you want to build a mobile agent, there are open source options available, including [Bifold Wallet](https://github.com/digital-credential-frameworks/bifold-wallet), which is built on [Credo-TS](https://github.com/digital-credential-frameworks/credo-ts). Both are part of [Digital Credential Frameworks](https://github.com/digital-credential-frameworks) (DCF).
 
-As a developer building applications that use/embed ACA-Py agents, you should join the [ACA-Py Users Group (ACA-Pug)](https://lf-openwallet-foundation.atlassian.net/wiki/spaces/ACAPy/pages/36831233/ACA-PUG)'s bi-weekly calls and watch the [aries-rfcs](https://github.com/decentralized-identity/aries-rfcs) repo to see what protocols are being added and extended. In some cases, you may need to create your own protocols to be added to this repository, and if you are looking for interoperability, you should specify those protocols in an open way, involving the community.
+As a developer building applications that use/embed ACA-Py agents, you should join the ACA-Py Users Group (ACA-Pug)'s bi-weekly calls (ask in the [aca-py channel](https://discord.com/channels/905194001349627914/1572643126034825359) on the [LF Decentralized Trust Discord server](https://discord.lfdecentralizedtrust.org) for details) and watch the [aries-rfcs](https://github.com/decentralized-identity/aries-rfcs) repo to see what protocols are being added and extended. In some cases, you may need to create your own protocols to be added to this repository, and if you are looking for interoperability, you should specify those protocols in an open way, involving the community.
 
 Note that if building apps is what you want to do, you don't need to do a deep dive into the inner workings of ACA-Py, ledgers or mobile wallets. You need to know the concepts, but it's not a requirement that you know the code base intimately.
 

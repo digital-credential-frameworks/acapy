@@ -27,7 +27,7 @@ LOGGER = logging.getLogger(__name__)
 # Valid plugin name pattern: alphanumeric, underscore, hyphen, dot
 # Must start with letter or underscore
 VALID_PLUGIN_NAME_PATTERN = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_.-]*$")
-PLUGIN_REPO_URL = "https://github.com/openwallet-foundation/acapy-plugins"
+PLUGIN_REPO_URL = "https://github.com/digital-credential-frameworks/acapy-plugins"
 PYPROJECT_TOML = "pyproject.toml"
 PIP_FREEZE_GIT_MARKER = "@ git+"
 

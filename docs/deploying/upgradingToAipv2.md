@@ -25,7 +25,7 @@ AIP 2.0 introduces significant changes to how credential and presentation exchan
 
 - ACA-Py instance with AIP 2.0 support (typically ACA-Py 0.7.0 or later)
 - Controller application using ACA-Py's Admin API
-- Understanding of Aries protocols and REST APIs
+- Understanding of DIDComm protocols and REST APIs
 - For `anoncreds` filter: ACA-Py started with `--wallet-type askar-anoncreds` (in multitenant mode, this setting can be overwritten per tenant)
 - For existing wallets with the `askar` type, there's an endpoint to upgrade the wallet to `askar-anoncreds`
 
@@ -584,4 +584,4 @@ For more details on revocation, see the [AnonCreds Specification](https://anoncr
 
 - [Aries Interop Profile 2.0 Specification](https://github.com/decentralized-identity/aries-rfcs/tree/main/concepts/0302-aries-interop-profile)
 - [ACA-Py Supported RFCs](../features/SupportedRFCs.md)
-- [ACA-Py Release Notes](https://github.com/openwallet-foundation/acapy/blob/main/CHANGELOG.md)
+- [ACA-Py Release Notes](https://github.com/digital-credential-frameworks/acapy/blob/main/CHANGELOG.md)

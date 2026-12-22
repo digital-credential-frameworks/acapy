@@ -16,7 +16,7 @@ cloud "The Internet" {
     component "Other Agents" as others
 }
 
-package "Aries Cloud Agent" as vx {
+package "ACA-Py" as vx {
     component "Core Capabilities" as core
     package "DIDComm Protocols" as prot {
         component "Protocol 1\nProtocol 2\n.\n.\nProtocol n" as protos

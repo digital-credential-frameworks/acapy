@@ -1,11 +1,10 @@
 site_name: ACA-Py Docs
-repo_name: openwallet-foundation/acapy
-repo_url: https://github.com/openwallet-foundation/acapy
+repo_name: digital-credential-frameworks/acapy
+repo_url: https://github.com/digital-credential-frameworks/acapy
 theme:
   name: material
   custom_dir: overrides
-  logo: https://raw.githubusercontent.com/hyperledger/aries-rfcs/main/collateral/Hyperledger_Aries_Logo_White.png
-  favicon: https://raw.githubusercontent.com/hyperledger/aries-rfcs/main/collateral/favicon.ico
+  # TODO: Add `logo` and `favicon` here when ACA-Py or DCF artwork is available.
   icon:
     repo: fontawesome/brands/github
   palette:

@@ -84,13 +84,13 @@ Plugins are automatically installed from the acapy-plugins repository using the 
   ```bash
   aca-py start --plugin webvh --auto-install-plugins
   ```
-  Installs from: `git+https://github.com/openwallet-foundation/acapy-plugins@{current-version}#subdirectory=webvh`
+  Installs from: `git+https://github.com/digital-credential-frameworks/acapy-plugins@{current-version}#subdirectory=webvh`
 
 - **Enable with specific version** (flag with version):
   ```bash
   aca-py start --plugin webvh --auto-install-plugins 1.3.2
   ```
-  Installs from: `git+https://github.com/openwallet-foundation/acapy-plugins@1.3.2#subdirectory=webvh`
+  Installs from: `git+https://github.com/digital-credential-frameworks/acapy-plugins@1.3.2#subdirectory=webvh`
 
 - **Disabled by default** (flag not present):
   ```bash
@@ -232,14 +232,14 @@ The following links may be helpful or provide additional context for the current
 
 Configuration params:
 
-- https://github.com/openwallet-foundation/acapy/issues/1121
+- https://github.com/digital-credential-frameworks/acapy/issues/1121
 - https://hackmd.io/ROUzENdpQ12cz3UB9qk1nA
-- https://github.com/openwallet-foundation/acapy/pull/1226
+- https://github.com/digital-credential-frameworks/acapy/pull/1226
 
 Loading plug-ins:
 
-- https://github.com/openwallet-foundation/acapy/pull/1086
+- https://github.com/digital-credential-frameworks/acapy/pull/1086
 
 Versioning for plug-ins:
 
-- https://github.com/openwallet-foundation/acapy/pull/443
+- https://github.com/digital-credential-frameworks/acapy/pull/443

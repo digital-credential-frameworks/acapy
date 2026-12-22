@@ -9,8 +9,8 @@ ACA-Py Code Documentation
 ACA-Py is a foundation for building decentralized
 trust applications and services running in non-mobile environments.
 
-This is the Read The Docs site for the OpenWallet Foundation's
-`ACA-Py <https://github.com/openwallet-foundation/acapy>`_.
+This is the Read The Docs site for Digital Credential Frameworks'
+`ACA-Py <https://github.com/digital-credential-frameworks/acapy>`_.
 This site contains only the ACA-Py docstrings documentation
 extracted from the Python Code. For other documentation, please consult
 the `ACA-Py <https://aca-py.org>`_ documentation site.

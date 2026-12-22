@@ -33,7 +33,7 @@ from .models import (
 )
 
 SCHEMAS_TAG_TITLE = "AnonCreds - Schemas"
-SPEC_URI = "https://hyperledger.github.io/anoncreds-spec"
+SPEC_URI = "https://anoncreds.github.io/anoncreds-spec"
 
 
 @docs(
