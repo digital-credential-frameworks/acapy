@@ -123,7 +123,7 @@ Enable using `--monitor-forward`.
 
 The best way to develop a new admin API or protocol is to follow one of the existing protocols, such as the Credential Exchange or Presentation Exchange.
 
-The `routes.py` file contains the API definitions - API endpoints and payload schemas (note that these are not the Aries message schemas).
+The `routes.py` file contains the API definitions - API endpoints and payload schemas (note that these are not the DIDComm message schemas).
 
 The payload schemas are defined using [marshmallow](https://marshmallow.readthedocs.io/) and will be validated automatically when the API is executed (using middleware). (This raises a status `422` HTTP response with an error message if the schema validation fails.)
 

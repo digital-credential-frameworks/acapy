@@ -2,7 +2,7 @@
 
 ## Context
 
-In the past, ACA-Py has used "unqualified" DIDs by convention established early on in the Aries ecosystem, before the concept of Peer DIDs, or DIDs that existed only between peers and were not (necessarily) published to a distributed ledger, fully matured. These "unqualified" DIDs were effectively Indy Nyms that had not been published to an Indy network. Key material and service endpoints were communicated by embedding the DID Document for the "DID" in DID Exchange request and response messages.
+In the past, ACA-Py has used "unqualified" DIDs by convention established early on in the community, before the concept of Peer DIDs, or DIDs that existed only between peers and were not (necessarily) published to a distributed ledger, fully matured. These "unqualified" DIDs were effectively Indy Nyms that had not been published to an Indy network. Key material and service endpoints were communicated by embedding the DID Document for the "DID" in DID Exchange request and response messages.
 
 For those familiar with the DID Core Specification, it is a stretch to refer to these unqualified DIDs as DIDs. Usage of these DIDs will be phased out, as dictated by [Aries RFC 0793: Unqualified DID Transition][rfc0793]. These DIDs will be phased out in favor of the `did:peer` DID Method. ACA-Py's support for this method and it's use in DID Exchange and DID Rotation is dictated below.
 

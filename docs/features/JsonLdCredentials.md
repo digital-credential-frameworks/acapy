@@ -33,7 +33,7 @@ BBS+ credentials offer a lot of privacy preserving features over non-ZKP credent
 Some other resources that can help you get started with BBS+ credentials:
 
 - [BBS+ Signatures](https://w3c.github.io/vc-di-bbs/)
-- [Video: BBS+ Credential Exchange in Hyperledger Aries](https://www.youtube.com/watch?v=LC0OXAir3Qw)
+- [Video: BBS+ Credential Exchange in Aries](https://www.youtube.com/watch?v=LC0OXAir3Qw)
 
 ## Preparing to Issue a Credential
 
@@ -206,7 +206,7 @@ Call the `/credentials/w3c` endpoint to retrieve all JSON-LD credentials in your
 
 ## Present Proof
 
-> ⚠️ TODO: [https://github.com/openwallet-foundation/acapy/pull/1125](https://github.com/openwallet-foundation/acapy/pull/1125)
+> ⚠️ TODO: [https://github.com/digital-credential-frameworks/acapy/pull/1125](https://github.com/digital-credential-frameworks/acapy/pull/1125)
 
 ## VC-API
 
@@ -226,7 +226,7 @@ To learn more about using these endpoints, please refer to the available [postma
 
 ## External Suite Provider
 
-It is possible to extend the signature suite support, including outsourcing signing JSON-LD Credentials to some other component (KMS, HSM, etc.), using the [`ExternalSuiteProvider` interface](https://github.com/openwallet-foundation/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/vc/vc_ld/external_suite.py#L27). This interface can be implemented and registered via plugin. The plugged in provider will be used by ACA-Py's LDP-VC subsystem to create a `LinkedDataProof` object, which is responsible for signing normalized credential values.
+It is possible to extend the signature suite support, including outsourcing signing JSON-LD Credentials to some other component (KMS, HSM, etc.), using the [`ExternalSuiteProvider` interface](https://github.com/digital-credential-frameworks/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/vc/vc_ld/external_suite.py#L27). This interface can be implemented and registered via plugin. The plugged in provider will be used by ACA-Py's LDP-VC subsystem to create a `LinkedDataProof` object, which is responsible for signing normalized credential values.
 
 This interface enables taking advantage of ACA-Py's JSON-LD processing to construct and format the credential while exposing a simple interface to a plugin to make it responsible for signatures. This can also be combined with plugged in DID Methods, `VerificationKeyStrategy`, and other pluggable components.
 

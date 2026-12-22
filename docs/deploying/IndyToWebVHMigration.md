@@ -82,7 +82,7 @@ Before starting the migration, ensure the following are in place:
 2. **WebVH plugin installed** -- The did:webvh AnonCreds registry is provided
    by the `webvh` plugin in [acapy-plugins]. Install it and load it with
    `--plugin webvh`. See the
-   [WebVH plugin README](https://github.com/openwallet-foundation/acapy-plugins/tree/main/webvh)
+   [WebVH plugin README](https://github.com/digital-credential-frameworks/acapy-plugins/tree/main/webvh)
    for installation instructions.
 
 3. **WebVH server running** -- You need a running instance of
@@ -91,10 +91,10 @@ Before starting the migration, ensure the following are in place:
 
 4. **Witness configured** -- A witness agent (or self-witnessing configuration)
    must be set up to attest DID registrations and resource uploads. See the
-   [WebVH plugin Configuration](https://github.com/openwallet-foundation/acapy-plugins/tree/main/webvh#configuration)
+   [WebVH plugin Configuration](https://github.com/digital-credential-frameworks/acapy-plugins/tree/main/webvh#configuration)
    section for details.
 
-[acapy-plugins]: https://github.com/openwallet-foundation/acapy-plugins
+[acapy-plugins]: https://github.com/digital-credential-frameworks/acapy-plugins
 
 ## What Can and Cannot Be Migrated
 
@@ -227,7 +227,7 @@ At that point the issuer can remove the Indy ledger connection.
 
 The steps below provide a high-level overview. For detailed configuration
 and API payloads, refer to the
-[WebVH plugin README](https://github.com/openwallet-foundation/acapy-plugins/tree/main/webvh).
+[WebVH plugin README](https://github.com/digital-credential-frameworks/acapy-plugins/tree/main/webvh).
 
 ### 1. Install and Configure the Plugin
 

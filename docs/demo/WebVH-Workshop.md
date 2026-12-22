@@ -30,7 +30,6 @@ To run the labs, you'll need:
 
 1. **A mobile wallet** - A compatible mobile wallet app to receive and hold credentials. We recommend:
    - [BC Wallet](https://digital.gov.bc.ca/design/digital-trust/digital-credentials/bc-wallet/) from the Government of British Columbia
-   - [PyDentity Wallet](https://github.com/openwallet-foundation-labs/PyDentity-Wallet) from OpenWallet Foundation Labs
 
 2. **A Traction tenant** - We're providing you with your very own tenant in a BC Gov **sandbox** deployment of [Traction](https://digital.gov.bc.ca/digital-trust/technical-resources/traction/), a managed, production-ready, multi-tenant decentralized trust agent built on [ACA-Py](https://aca-py.org). You'll create this in Lab 1.
 
@@ -111,7 +110,6 @@ Let's start by getting your two agents — a Mobile Wallet and an Issuer/Verifie
 
 1. Get a compatible mobile wallet to use with your Traction tenant. There are a number to choose from.  We suggest that you use one of these:
     1. [BC Wallet](https://digital.gov.bc.ca/design/digital-trust/digital-credentials/bc-wallet/) from the [Government of British Columbia](https://digital.gov.bc.ca/design/digital-trust/)
-    2. [PyDentity Wallet](https://github.com/openwallet-foundation-labs/PyDentity-Wallet) from [OpenWallet Foundation Labs](https://openwallet.foundation/)
 2. Click this [Traction Sandbox](https://traction-sandbox-tenant-ui.apps.silver.devops.gov.bc.ca/) link to go to the Sandbox login page to create your own Traction Tenant agent. Once there, do the following:
     1. Click "Create Request!", fill in at least the required form fields, and click "Submit".
     2. Your new Traction Tenant's Wallet ID and Wallet Key will be displayed. **SAVE THOSE IMMEDIATELY SO THAT YOU HAVE THEM TO ACCESS YOUR TENANT**. You only get to see/save them once!
@@ -1121,5 +1119,5 @@ yourself, with your Sandbox tenant. Once you review the code, you should have an
 excellent idea of how you can add these same capabilities to your line of
 business application.
 
-[Traction Issuance Demo]: https://github.com/openwallet-foundation/acapy-controllers/tree/main/TractionIssuanceDemo
+[Traction Issuance Demo]: https://github.com/digital-credential-frameworks/acapy-controllers/tree/main/TractionIssuanceDemo
 

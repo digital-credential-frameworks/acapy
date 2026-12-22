@@ -1523,7 +1523,7 @@ def post_process_routes(app: web.Application):
             "externalDocs": {
                 "description": "Design",
                 "url": (
-                    "https://github.com/hyperledger/indy-sdk/tree/"
+                    "https://github.com/hyperledger-indy/indy-sdk/tree/"
                     "master/docs/design/003-wallet-storage"
                 ),
             },
@@ -1535,7 +1535,7 @@ def post_process_routes(app: web.Application):
             "description": "AnonCreds wallet upgrade",
             "externalDocs": {
                 "description": "Specification",
-                "url": "https://hyperledger.github.io/anoncreds-spec",
+                "url": "https://anoncreds.github.io/anoncreds-spec",
             },
         }
     )

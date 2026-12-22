@@ -1,1 +1,1 @@
-"""Aries Cloud Agent."""
+"""ACA-Py: Adaptive Cloud Agent - Python."""
