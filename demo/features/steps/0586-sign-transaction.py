@@ -20,6 +20,12 @@ def is_anoncreds(agent):
     return agent["agent"].wallet_type == "askar-anoncreds"
 
 
+# Revocation registry setup includes a tails file upload and ledger writes
+# through the endorser, both of which can be slow on the shared test servers.
+# The waits below poll once a second and stop as soon as the registry is ready.
+REV_REG_WAIT_SECONDS = 30
+
+
 # This step is defined in another feature file
 # Given "Acme" and "Bob" have an existing connection
 
@@ -410,7 +416,7 @@ def step_impl(context, agent_name):
         endpoint = "/anoncreds/revocation/registries"
 
     rev_regs = {"rev_reg_ids": []}
-    i = 5
+    i = REV_REG_WAIT_SECONDS
     while 0 == len(rev_regs["rev_reg_ids"]) and i > 0:
         async_sleep(1.0)
         rev_regs = agent_container_GET(
@@ -491,7 +497,7 @@ def step_impl(context, agent_name):
         endpoint = "/anoncreds/revocation/registry/"
 
     # a registry is promoted to active when its initial entry is sent
-    i = 5
+    i = REV_REG_WAIT_SECONDS
 
     async_sleep(2.0)
 
@@ -505,7 +511,7 @@ def step_impl(context, agent_name):
             state = reg_info["result"]["state"]
             if state in ["active", "finished"]:
                 return
-            i = i - 1
+        i = i - 1
 
     assert False
 
