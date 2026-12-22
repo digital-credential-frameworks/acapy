@@ -890,7 +890,7 @@ class LedgerGroup(ArgumentGroup):
             env_var="ACAPY_GENESIS_TRANSACTIONS_LIST",
             help=(
                 "Load YAML configuration for connecting to multiple"
-                " HyperLedger Indy ledgers."
+                " Hyperledger Indy ledgers."
             ),
         )
         parser.add_argument(

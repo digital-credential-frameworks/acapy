@@ -52,7 +52,7 @@ CRED_DEF_TAG_TITLE = "AnonCreds - Credential Definitions"
 SCHEMAS_TAG_TITLE = "AnonCreds - Schemas"
 REVOCATION_TAG_TITLE = "AnonCreds - Revocation"
 
-SPEC_URI = "https://hyperledger.github.io/anoncreds-spec"
+SPEC_URI = "https://anoncreds.github.io/anoncreds-spec"
 
 endorser_connection_id_description = (
     "Connection identifier (optional) (this is an example). "

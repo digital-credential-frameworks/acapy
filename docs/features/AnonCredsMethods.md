@@ -1,6 +1,6 @@
 # Adding AnonCreds Methods to ACA-Py
 
-ACA-Py was originally developed to be used with [Hyperledger AnonCreds] objects (Schemas,
+ACA-Py was originally developed to be used with [AnonCreds] objects (Schemas,
 Credential Definitions and Revocation Registries) published on [Hyperledger Indy] networks. However,
 with the evolution of "ledger-agnostic" AnonCreds, ACA-Py supports publishing AnonCreds objects wherever
 you want to put them. If you want to add a new "AnonCreds Methods" to publish AnonCreds
@@ -9,8 +9,8 @@ you'll find the details of how to do that here. We often using the term "ledger"
 location where AnonCreds objects are published, but here will use "VDR", since a VDR does
 not have to be a ledger.
 
-[Hyperledger AnonCreds]: https://www.hyperledger.org/projects/anoncreds
-[Hyperledger Indy]: https://www.hyperledger.org/projects/hyperledger-indy
+[AnonCreds]: https://www.lfdecentralizedtrust.org/projects/anoncreds
+[Hyperledger Indy]: https://www.lfdecentralizedtrust.org/projects/hyperledger-indy
 
 The information in this document was discussed on an ACA-Py Maintainers call in March 2024.
 You can watch the call recording by clicking [here](https://youtu.be/tJXY4IM-2l8).
@@ -20,19 +20,19 @@ are quite familiar with using ACA-Py, have a good understanding of ACA-Py intern
 Python experts. See the [Questions or Comments](#questions-or-comments) section below
 for how to get help as you work through this.
 
-[OpenWallet Foundation Discord Server]: https://discord.gg/openwallet-foundation
+[LF Decentralized Trust Discord Server]: https://discord.lfdecentralizedtrust.org
 
 ## Create a Plugin
 
 We recommend that if you are adding a new AnonCreds method, you do so by creating an ACA-Py plugin.
-See the documentation on [ACA-Py plugins] and use the set of plugins available in the [aries-acapy-plugins]
+See the documentation on [ACA-Py plugins] and use the set of plugins available in the [acapy-plugins]
 repository to help you get started. When you finish your AnonCreds method, we recommend that you publish the plugin
-in the [aries-acapy-plugins] repository. If you think that the AnonCreds method you create should
+in the [acapy-plugins] repository. If you think that the AnonCreds method you create should
 be part of ACA-Py core, get your plugin complete and raise the question of adding it to ACA-Py. The
 Maintainers will be happy to discuss the merits of the idea. No promises though.
 
 [ACA-Py plugins]: ./PlugIns.md
-[aries-acapy-plugins]: https://github.com/openwallet-foundation/acapy-plugins
+[acapy-plugins]: https://github.com/digital-credential-frameworks/acapy-plugins
 
 Your AnonCreds plugin will have an [initialization routine] that will register your AnonCreds
 implementation. It will be registering the identifiers that your method will be using such. It
@@ -40,8 +40,8 @@ will be the identifier constructs that will trigger the appropriate AnonCreds Re
 Resolver that will be called for any given AnonCreds object identifier. Check out this
 [example of the registration] of the ["legacy" Indy] AnonCreds method for more details.
 
-[initialization routine]: https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/__init__.py
-[example of the registration]: https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/default/legacy_indy/registry.py
+[initialization routine]: https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/__init__.py
+[example of the registration]: https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/default/legacy_indy/registry.py
 
 ## The Implementation
 
@@ -49,21 +49,21 @@ The basic work involved in creating an AnonCreds method is the implementation of
 write AnonCreds objects to a VDR, and a "resolver" to read AnonCreds objects from a VDR. To do
 that for your new AnonCreds method, you will need to:
 
-- Implement `BaseAnonCredsResolver` - [here](https://github.com/openwallet-foundation/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/base.py#L109)
-- Implement `BaseAnonCredsRegistrar` - [here](https://github.com/openwallet-foundation/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/base.py#L145)
+- Implement `BaseAnonCredsResolver` - [here](https://github.com/digital-credential-frameworks/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/base.py#L109)
+- Implement `BaseAnonCredsRegistrar` - [here](https://github.com/digital-credential-frameworks/acapy/blob/4b13df29b1c14207965975b1e86d828a607fae1d/acapy_agent/anoncreds/base.py#L145)
 
 The links above are to a specific commit and the code may have been updated since. You might want to
-look at the methods in the current version of [acapy_agent/anoncreds/base.py](https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/base.py) in the `main` branch.
+look at the methods in the current version of [acapy_agent/anoncreds/base.py](https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/base.py) in the `main` branch.
 
 The interface for those methods are very clean, and there are currently two implementations of the 
 methods in the ACA-Py codebase -- the ["legacy" Indy] implementation, and the [did:indy] Indy implementation.
 There is also a [did:web] resolver implementation.
 
-["legacy" Indy]: https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/anoncreds/default/legacy_indy
-[did:indy]: https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/anoncreds/default/did_indy
-[did:web]: https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/anoncreds/default/did_web
+["legacy" Indy]: https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/anoncreds/default/legacy_indy
+[did:indy]: https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/anoncreds/default/did_indy
+[did:web]: https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/anoncreds/default/did_web
 
-Models for the API are defined [here](https://github.com/openwallet-foundation/acapy/tree/main/acapy_agent/anoncreds/models)
+Models for the API are defined [here](https://github.com/digital-credential-frameworks/acapy/tree/main/acapy_agent/anoncreds/models)
 
 ## Events
 
@@ -78,13 +78,13 @@ credentials. Your AnonCreds method implementation doesn't have to do much to mak
 does it automatically -- but your implementation must call the `finish_*` to make trigger ACA-Py to continue
 the automation. You can see in [Revocation Setup] the automation setup.
 
-[AnonCreds Issuer]: https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/issuer.py#L56
-[Revocation Setup]: https://github.com/openwallet-foundation/acapy/blob/main/acapy_agent/anoncreds/revocation_setup.py
+[AnonCreds Issuer]: https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/issuer.py#L56
+[Revocation Setup]: https://github.com/digital-credential-frameworks/acapy/blob/main/acapy_agent/anoncreds/revocation/setup.py
 
 ## Questions or Comments
 
 The ACA-Py maintainers welcome questions from those new to the community that
 have the skills to implement a new AnonCreds method. Use the `#aca-py` channel
-on the [OpenWallet Foundation Discord Server] or open an issue in this repo to get help.
+on the [LF Decentralized Trust Discord Server] or open an issue in this repo to get help.
 
 Pull Requests to the ACA-Py repository to improve this content are welcome!

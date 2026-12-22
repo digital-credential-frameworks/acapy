@@ -44,7 +44,7 @@ of the cryptography behind the approach:
   the ledger. If there are multiple revocations spread across multiple RevRegs,
   there may be multiple writes to the ledger.
 
-[complete overview of AnonCreds revocation]: https://github.com/hyperledger/indy-hipe/blob/main/text/0011-cred-revocation/README.md
+[complete overview of AnonCreds revocation]: https://github.com/hyperledger-indy/indy-hipe/blob/main/text/0011-cred-revocation/README.md
 
 Since managing RevRegs is really hard for an ACA-Py controller, we have tried to
 minimize what an ACA-Py Issuer controller has to do, leaving everything else to be

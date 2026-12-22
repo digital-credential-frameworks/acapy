@@ -1,4 +1,4 @@
-# Aries OpenAPI Demo <!-- omit in toc -->
+# ACA-Py OpenAPI Demo <!-- omit in toc -->
 
 What better way to learn about controllers than by actually being one yourself! In this demo, that’s just what happens&mdash;you are the controller. You have access to the full set of API endpoints exposed by an ACA-Py instance, and you will see the events coming from ACA-Py as they happen. Using that information, you'll help Alice's and Faber's agents connect, Faber's agent issue an education credential to Alice, and then ask Alice to prove she possesses the credential. Who knows why Faber needs to get the proof, but it lets us show off more protocols.
 
@@ -69,7 +69,7 @@ To run the necessary terminal sessions in your browser, go to the Docker playgro
 In a browser, go to the [Play with Docker](https://labs.play-with-docker.com/) home page, Login (if necessary) and click "Start." On the next screen, click (in the left menu) "+Add a new instance."  That will start up a terminal in your browser. Run the following commands to start the Faber agent.
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy
+git clone https://github.com/digital-credential-frameworks/acapy
 cd acapy/demo
 LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo faber --events --no-auto --bg
 
@@ -97,7 +97,7 @@ Once the Faber agent has started up (with the invite displayed), click the link 
 Now to start Alice's agent. Click the "+Add a new instance" button again to open another terminal session. Run the following commands to start Alice's agent:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy
+git clone https://github.com/digital-credential-frameworks/acapy
 cd acapy/demo
 LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo alice --events --no-auto --bg
 
@@ -135,7 +135,7 @@ To begin running the demo in Docker, open up two terminal windows, one each for 
 In the first terminal window, clone the ACA-Py repo, change into the demo folder and start the Faber agent:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy
+git clone https://github.com/digital-credential-frameworks/acapy
 cd acapy/demo
 LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo faber --events --no-auto --bg
 

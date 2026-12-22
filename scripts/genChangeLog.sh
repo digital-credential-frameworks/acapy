@@ -30,7 +30,7 @@ gh pr list -S "merged:>${1}"  -L 1000 -B ${BRANCH} --state merged --json number,
    sed -e "s/\\\t/ /g" \
       -e "s/\"//g" \
       -e "s/WwW /\[\\\#/" \
-      -e "s# XxX #\\](https://github.com/openwallet-foundation/acapy/pull/#" \
+      -e "s# XxX #\\](https://github.com/digital-credential-frameworks/acapy/pull/#" \
       -e "s/ YyY /) \\[/" \
       -e "s# ZzZ #\\](https://github.com/#" \
       -e "s/$/)/" \
@@ -38,7 +38,7 @@ gh pr list -S "merged:>${1}"  -L 1000 -B ${BRANCH} --state merged --json number,
 now=$(date +%Y-%m-%d)
 echo ""
 echo "- Dependabot PRs"
-echo "  - [Link to list of Dependabot PRs in this release](https://github.com/openwallet-foundation/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A${1}..${now}+author%3Aapp%2Fdependabot+)"
+echo "  - [Link to list of Dependabot PRs in this release](https://github.com/digital-credential-frameworks/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A${1}..${now}+author%3Aapp%2Fdependabot+)"
 
 echo Here are the latest issues and pull requests. The release PR you are preparing should be one higher than the highest of the numbers listed:
 gh issue list -s all -L 1; gh pr ls -s all -L 1

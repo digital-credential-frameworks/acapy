@@ -30,7 +30,7 @@ async def fetch_genesis_transactions(genesis_url: str) -> str:
     LOGGER.info("Fetching genesis transactions from: %s", genesis_url)
     try:
         # Fetch from --genesis-url likely to fail in composed container setup
-        # https://github.com/openwallet-foundation/acapy/issues/1745
+        # https://github.com/digital-credential-frameworks/acapy/issues/1745
         return await fetch(genesis_url, headers=headers, max_attempts=20)
     except FetchError as e:
         LOGGER.error("Error retrieving genesis transactions from %s: %s", genesis_url, e)

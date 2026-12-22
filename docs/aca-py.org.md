@@ -1,16 +1,18 @@
 # Welcome!
 
-![Hyperledger Aries](https://raw.githubusercontent.com/hyperledger/aries-acapy-docs/main/assets/Hyperledger_Aries_Logo_Color.png)
+<!-- TODO: Add an ACA-Py or DCF logo here when the artwork is available. -->
 
 Welcome to the ACA-Py documentation site! On this site you
 will find documentation for all of the recent releases of ACA-Py -- starting from
 LTS release 0.11.0.
 
 > [!NOTE]
-> ACA-Py has recently moved to the [OpenWallet
-> Foundation](https://openwallet.foundation/). ACA-Py used to be called "Aries
-> Cloud Agent Python", but in the move to OWF, we dropped the "Aries" part, and
-> made the acronym the name. So ACA-Py it is!
+> ACA-Py is now part of [Digital Credential
+> Frameworks](https://github.com/digital-credential-frameworks) (DCF), an [LF
+> Decentralized Trust](https://www.lfdecentralizedtrust.org) (LFDT) project. It
+> was previously at the OpenWallet Foundation (OWF). ACA-Py used to be called
+> "Aries Cloud Agent Python", but in the move to OWF, we dropped the "Aries" part,
+> and made the acronym the name. So ACA-Py it is!
 
 All of the documentation here is extracted from the [ACA-Py repository].
 If you want to contribute to the documentation, please start there.
@@ -27,7 +29,7 @@ As with this site, the ReadTheDocs documentation is version specific.
 
 Got questions?
 
-- Join us on the [OpenWallet Foundation Discord Server](https://discord.gg/openwallet-foundation), in the `#aca-py` channel.
+- Join us in the [`#aca-py` channel](https://discord.com/channels/905194001349627914/1572643126034825359) on the LF Decentralized Trust Discord server.
 - Add an issue in the [ACA-Py repository].
 
-[ACA-Py repository]: https://github.com/openwallet-foundation/acapy
+[ACA-Py repository]: https://github.com/digital-credential-frameworks/acapy

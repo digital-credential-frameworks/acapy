@@ -4,8 +4,8 @@ Integration tests for ACA-Py are implemented using Behave functional tests to dr
 
 If you are new to the ACA-Py integration test suite, this [video](https://youtu.be/AbuPg4J8Pd4) from ACA-Py Maintainer [@ianco](https://github.com/ianco) describes
 the Integration Tests in ACA-Py, how to run them and how to add more tests. See also the video at the end of this document about running
-[Aries Agent Test Harness](https://github.com/openwallet-foundation/owl-agent-test-harness) (AATH) tests before you submit your pull requests. Note
-that the relevant AATH tests are now run as part of the tests run when submitting a code PR for ACA-Py.
+[Interop Test Harness](https://github.com/digital-credential-frameworks/interop-test-harness) (ITH) tests before you submit your pull requests. Note
+that the relevant ITH tests are now run as part of the tests run when submitting a code PR for ACA-Py.
 
 ## Getting Started
 
@@ -22,7 +22,7 @@ cd indy-tails-server/docker
 ./manage build
 ./manage start
 cd ../..
-git clone "https://github.com/openwallet-foundation/acapy"
+git clone "https://github.com/digital-credential-frameworks/acapy"
 cd acapy/demo
 ./run_bdd -t ~@taa_required
 ```
@@ -107,30 +107,30 @@ If you want to run all tests including BBS tests you should include the `--all-e
 
 Note: The `bbs` library may not install on ARM (i.e. aarch64 or  arm64) architecture therefore YMMV with testing BBS Signatures on ARM based devices.
 
-## ACA-Py Integration Tests vs Aries Agent Test Harness (AATH)
+## ACA-Py Integration Tests vs Interop Test Harness (ITH)
 
-ACA-Py Behave tests are based on the interoperability tests that are implemented in the [Aries Agent Test Harness (AATH)](https://github.com/openwallet-foundation/owl-agent-test-harness).  Both use [Behave (Gherkin)](https://behave.readthedocs.io/en/stable/) to execute tests against a running ACA-Py agent (or in the case of AATH, against any compatible Aries agent), however the ACA-Py integration tests focus on ACA-Py specific features.
+ACA-Py Behave tests are based on the interoperability tests that are implemented in the [Interop Test Harness (ITH)](https://github.com/digital-credential-frameworks/interop-test-harness).  Both use [Behave (Gherkin)](https://behave.readthedocs.io/en/stable/) to execute tests against a running ACA-Py agent (or in the case of ITH, against any compatible agent), however the ACA-Py integration tests focus on ACA-Py specific features.
 
-AATH:
+ITH:
 
-- Main purpose is to test interoperability between Aries agents
+- Main purpose is to test interoperability between agents
 - Implements detailed tests based on [Aries RFC's](https://github.com/decentralized-identity/aries-rfcs) (runs different scenarios, tests exception paths, etc.)
-- Runs Aries agents using Docker images (agents run for the duration of the tests)
-- Uses a standard "backchannel" to support integration of any Aries agent
+- Runs agents using Docker images (agents run for the duration of the tests)
+- Uses a standard "backchannel" to support integration of any agent
 
-As of around the publication of ACA-Py 1.0.0 (Summer 2024), the ACA-Py CI/CD Pipeline for code PRs includes running a useful subset of AATH tests.
+As of around the publication of ACA-Py 1.0.0 (Summer 2024), the ACA-Py CI/CD Pipeline for code PRs includes running a useful subset of ITH tests.
 
 ACA-Py integration tests:
 
 - Main purpose is to test ACA-Py
-- Implements tests based on Aries RFC's, but not to the level of detail as AATH (runs (mostly) happy path scenarios against multiple agent configurations)
-- Tests ACA-Py specific configurations and features that go beyond Aries.
+- Implements tests based on Aries RFC's, but not to the level of detail as ITH (runs (mostly) happy path scenarios against multiple agent configurations)
+- Tests ACA-Py specific configurations and features that go beyond the interoperability tests.
 - Starts and stops agents for each tests to test different ACA-Py configurations
 - Uses the same Python framework as used for the interactive Alice/Faber demo
 
 ## Configuration-driven Tests
 
-ACA-Py integration tests use the same configuration approach as AATH, documented [here](https://github.com/openwallet-foundation/owl-agent-test-harness/blob/main/CONFIGURE-CRED-TYPES.md).
+ACA-Py integration tests use the same configuration approach as ITH, documented [here](https://github.com/digital-credential-frameworks/interop-test-harness/blob/main/CONFIGURE-CRED-TYPES.md).
 
 In addition to support for external schemas, credential data etc, the ACA-Py integration tests support configuration of the ACA-Py agents that are used to run the test.  For example:
 
@@ -186,7 +186,7 @@ ACA-Py integration tests support the following environment-driven configuration:
 
 ## Running specific test scenarios
 
-Behave tests are tagged using the same [standard tags as used in AATH](https://github.com/openwallet-foundation/owl-agent-test-harness#test-tags).
+Behave tests are tagged using the same [standard tags as used in ITH](https://github.com/digital-credential-frameworks/interop-test-harness#test-tags).
 
 To run a specific set of ACA-Py integration tests (or exclude specific tests):
 
@@ -196,6 +196,6 @@ To run a specific set of ACA-Py integration tests (or exclude specific tests):
 
 (All command line parameters are passed to the `behave` command, so [all parameters supported by behave](https://behave.readthedocs.io/en/stable/behave.html) can be used.)
 
-## Aries Agent Test Harness ACA-Py Tests
+## Interop Test Harness ACA-Py Tests
 
-This [video](https://youtu.be/1dwyEBxQqWI) is a presentation by ACA-Py developer [@ianco](https://github.com/ianco) about using the Aries Agent Test Harness for local pre-release testing of ACA-Py. Have a big change that you want to test with other Aries Frameworks? Following this guidance to run AATH tests with your under-development branch of ACA-Py.
+This [video](https://youtu.be/1dwyEBxQqWI) is a presentation by ACA-Py developer [@ianco](https://github.com/ianco) about using the Interop Test Harness for local pre-release testing of ACA-Py. Have a big change that you want to test with other agent frameworks? Following this guidance to run ITH tests with your under-development branch of ACA-Py.
