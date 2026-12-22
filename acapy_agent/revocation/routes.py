@@ -1904,7 +1904,7 @@ def post_process_routes(app: web.Application):
             "externalDocs": {
                 "description": "Overview",
                 "url": (
-                    "https://github.com/hyperledger/indy-hipe/tree/"
+                    "https://github.com/hyperledger-indy/indy-hipe/tree/"
                     "master/text/0011-cred-revocation"
                 ),
             },

@@ -13,12 +13,12 @@ this change is needed, why Askar is a faster, better replacement, and how
 to transition your Indy SDK-based ACA-Py deployment to Askar as soon as
 possible.
 
-[Indy SDK]: https://github.com/hyperledger/indy-sdk
-[Askar]: https://github.com/openwallet-foundation/askar
+[Indy SDK]: https://github.com/hyperledger-indy/indy-sdk
+[Askar]: https://github.com/digital-credential-frameworks/askar
 
 ### History of Indy SDK
 
-Indy SDK has been the basis of [Hyperledger Indy] and [Hyperledger Aries] clients
+Indy SDK has been the basis of [Hyperledger Indy] clients
 accessing Indy networks for a long time. It has done an excellent job at exactly
 what you might imagine: being the SDK that enables clients to leverage the
 capabilities of a Hyperledger Indy ledger.
@@ -31,10 +31,9 @@ and without major bugs, vulnerabilities or demands for new features.
 However, the architecture of Indy SDK has **critical bottlenecks**. Most
 notably, as load increases, Indy SDK performance drops. And with Indy-based
 ecosystems flourishing and loads exponentially increasing, this means the
-Aries/Indy community needed to make a change.
+Indy community needed to make a change.
 
-[Hyperledger Indy]: https://www.hyperledger.org/projects/hyperledger-indy
-[Hyperledger Aries]: https://www.hyperledger.org/projects/aries
+[Hyperledger Indy]: https://www.lfdecentralizedtrust.org/projects/hyperledger-indy
 
 ### Askar and the Shared Components
 
@@ -46,10 +45,10 @@ The components are:
 
 1. **[Askar]**: the replacement for the “indy-wallet” part of Indy SDK.
    Askar is a key management service, handling the creation and use of private
-   keys managed by Aries agents. It’s also the secure storage for DIDs,
+   keys managed by agents. It’s also the secure storage for DIDs,
    verifiable credentials, and data used by issuers of verifiable credentials
-   for signing. As the Aries moniker indicates, Askar is suitable for use with
-   any Aries agent, and for managing any keys, whether for use with Indy or any
+   for signing. Askar is suitable for use with
+   any agent, and for managing any keys, whether for use with Indy or any
    other Verifiable Data Registry (VDR).
 2. **[Indy VDR]**: the interface to publishing to and retrieving data from
    Hyperledger Indy networks. Indy VDR is scoped at the appropriate level for
@@ -58,17 +57,17 @@ The components are:
    SDK implementation. CredX is within the [indy-shared-rs] repository. It has
    significant performance enhancements over the version in the Indy SDK,
    particularly for Issuers.
-4. **[Hyperledger AnonCreds]**: a newer implementation of AnonCreds that is
+4. **[AnonCreds]**: a newer implementation of AnonCreds that is
    “ledger-agnostic” — it can be used with Hyperledger Indy and any other
    suitable verifiable data registry.
 
-In ACA-Py, we are currently using CredX, but will be moving to Hyperledger
+In ACA-Py, we are currently using CredX, but will be moving to
 AnonCreds soon.
 
-[Indy VDR]: https://github.com/hyperledger/indy-vdr
-[CredX]: https://github.com/hyperledger/indy-shared-rs
-[indy-shared-rs]: https://github.com/hyperledger/indy-shared-rs
-[Hyperledger AnonCreds]: https://github.com/hyperledger/anoncreds-rs
+[Indy VDR]: https://github.com/hyperledger-indy/indy-vdr
+[CredX]: https://github.com/hyperledger-indy/indy-shared-rs
+[indy-shared-rs]: https://github.com/hyperledger-indy/indy-shared-rs
+[AnonCreds]: https://github.com/anoncreds/anoncreds-rs
 
 If you’re involved in the community, you’ll know we’ve been planning this
 replacement for almost three years. The first release of the Askar and
@@ -105,7 +104,7 @@ to use it. The following is a summary of the steps you will have to perform. Of
 course, all deployments are a little (or a lot!) different, and your exact steps
 will be dependent on where and how you have deployed ACA-Py.
 
-[acapy-tools]: https://github.com/openwallet-foundation/acapy-tools
+[acapy-tools]: https://github.com/digital-credential-frameworks/acapy-tools
 
 Note that in these steps you will have to take your ACA-Py instance offline, so
 scheduling the maintenance must be a part of your migration plan. You will also
@@ -155,8 +154,8 @@ about 7 minutes. The entire app downtime was less than 20 minutes.
 ## Questions?
 
 If you have questions, comments, or suggestions about the upgrade process,
-please use the ACA-Py channel on [OpenWallet Foundation Discord], or
+please use the ACA-Py channel on [LF Decentralized Trust Discord], or
 submit a [GitHub issue to the ACA-Py repository].
 
-[OpenWallet Foundation Discord]: https://discord.gg/openwallet-foundation
-[GitHub issue to the ACA-Py repository]: https://github.com/openwallet-foundation/acapy/issues
+[LF Decentralized Trust Discord]: https://discord.lfdecentralizedtrust.org
+[GitHub issue to the ACA-Py repository]: https://github.com/digital-credential-frameworks/acapy/issues

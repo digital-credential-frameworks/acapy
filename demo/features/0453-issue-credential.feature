@@ -1,5 +1,5 @@
 @RFC0453
-Feature: RFC 0453 Aries agent issue credential
+Feature: RFC 0453 agent issue credential
 
   @T003-RFC0453
   Scenario Outline: Issue a credential with the Issuer beginning with an offer

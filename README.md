@@ -6,16 +6,16 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=openwallet-foundation_acapy&metric=coverage)](https://sonarcloud.io/summary/new_code?id=openwallet-foundation_acapy)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=openwallet-foundation_acapy&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=openwallet-foundation_acapy)
 [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=openwallet-foundation_acapy&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=openwallet-foundation_acapy)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/openwallet-foundation/acapy/badge)](https://scorecard.dev/viewer/?uri=github.com/openwallet-foundation/acapy)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/openwallet-foundation/acapy)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/digital-credential-frameworks/acapy/badge)](https://scorecard.dev/viewer/?uri=github.com/digital-credential-frameworks/acapy)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/digital-credential-frameworks/acapy)
 
-Adaptive Cloud Agent - Python (ACA-Py) is a production-ready, open-source self-sovereign identity (SSI) agent for building non-mobile decentralized trust services—such as verifiable credential issuers, holders, and verifiers—using any language capable of sending and receiving HTTP requests. Maintained by the OpenWallet Foundation, ACA-Py began in the Hyperledger Indy/AnonCreds/Aries ecosystem and has evolved to include support multiple verifiable credential formats and exchange protocols. It serves as a foundational building block for Trust Over IP-based ecosystems.
+Adaptive Cloud Agent - Python (ACA-Py) is a production-ready, open-source self-sovereign identity (SSI) agent for building non-mobile decentralized trust services—such as verifiable credential issuers, holders, and verifiers—using any language capable of sending and receiving HTTP requests. ACA-Py is part of [Digital Credential Frameworks](https://github.com/digital-credential-frameworks) (DCF), an [LF Decentralized Trust](https://www.lfdecentralizedtrust.org) (LFDT) project. It began in the Hyperledger Indy/AnonCreds/Aries ecosystem and has evolved to include support multiple verifiable credential formats and exchange protocols. It serves as a foundational building block for Trust Over IP-based ecosystems.
 
 Full access to an organized set of all of the ACA-Py documents is available at [https://aca-py.org](https://aca-py.org).
 It's much easier to navigate than the ACA-Py GitHub repo for reading the documentation. ACA-Py documentation is also AI-generated on the [DeepWiki] website at [DeepWiki ACA-Py]. DeepWiki provides a chatbot interface that can be used to ask questions about ACA-Py and get answers based on the documentation.
 
 [DeepWiki]: https://deepwiki.com
-[DeepWiki ACA-Py]: https://deepwiki.com/openwallet-foundation/acapy
+[DeepWiki ACA-Py]: https://deepwiki.com/digital-credential-frameworks/acapy
 
 Visit the ACA-Py Plugins Store at [https://plugins.aca-py.org](https://plugins.aca-py.org) to find ready-to-use functionality to add to your ACA-Py deployment, and to learn how to build your own plugins.
 
@@ -56,20 +56,26 @@ You can pull the latest LTS image for version `1.6` using the following image ta
 FROM ghcr.io/openwallet-foundation/acapy-agent:py3.13-1.6-lts
 ```
 
+> **Image location:** Images for releases up to 1.8.0 (and LTS releases up to
+> 1.6.3 and 1.3.7) are at `ghcr.io/openwallet-foundation/acapy-agent`. Images for
+> later releases, including later LTS patch releases, are published to
+> `ghcr.io/digital-credential-frameworks/acapy-agent`. The `-lts` tags in the old
+> location will not be updated, so change your image path when you next upgrade.
+
 The `-lts` tags are kept up to date with the latest patch releases from the corresponding 
 `*.lts` branches. This ensures that consumers of the LTS Docker images always receive the most recent, 
 supported version within that release series.
 
 **Active LTS releases:**
 
-- Release [1.6](https://github.com/openwallet-foundation/acapy/blob/1.6.lts/CHANGELOG.md) **Current LTS Release**
-- Release [1.3](https://github.com/openwallet-foundation/acapy/blob/1.3.lts/CHANGELOG.md) **End of Life: January 2027**
+- Release [1.6](https://github.com/digital-credential-frameworks/acapy/blob/1.6.lts/CHANGELOG.md) **Current LTS Release**
+- Release [1.3](https://github.com/digital-credential-frameworks/acapy/blob/1.3.lts/CHANGELOG.md) **End of Life: January 2027**
 
 **Past LTS releases:**
 
-- Release [1.2](https://github.com/openwallet-foundation/acapy/releases/tag/1.2.5) **End of Life: April 2026**
-- Release [0.12](https://github.com/openwallet-foundation/acapy/releases/tag/0.12.8) **End of Life: October 2025**
-- Release [0.11](https://github.com/openwallet-foundation/acapy/releases/tag/0.11.3) **End of Life: January 2025**
+- Release [1.2](https://github.com/digital-credential-frameworks/acapy/releases/tag/1.2.5) **End of Life: April 2026**
+- Release [0.12](https://github.com/digital-credential-frameworks/acapy/releases/tag/0.12.8) **End of Life: October 2025**
+- Release [0.11](https://github.com/digital-credential-frameworks/acapy/releases/tag/0.11.3) **End of Life: January 2025**
 
 Unless specified in the **Breaking Changes** section of the ACA-Py
 [CHANGELOG](./CHANGELOG.md), all LTS patch releases will be able to be deployed
@@ -80,7 +86,7 @@ at [https://aca-py.org](https://aca-py.org) from the markdown files in this
 repository.
 
 ACA-Py releases and release notes can be found on the [GitHub releases
-page](https://github.com/openwallet-foundation/acapy/releases).
+page](https://github.com/digital-credential-frameworks/acapy/releases).
 
 ### Multi-Tenant
 
@@ -88,7 +94,7 @@ ACA-Py supports "multi-tenant" scenarios. In these scenarios, one (scalable) ins
 
 ### Mediator Service
 
-Startup options allow the use of an ACA-Py as a DIDComm [mediator](https://github.com/decentralized-identity/aries-rfcs/tree/main/concepts/0046-mediators-and-relays#summary) using core DIDComm protocols to coordinate its mediation role. Such an ACA-Py instance receives, stores and forwards messages to DIDComm agents that (for example) lack an addressable endpoint on the Internet such as a mobile wallet. A live instance of a public mediator based on ACA-Py is available [here](https://indicio-tech.github.io/mediator/) from [Indicio, PBC](https://indicio.tech). Learn more about deploying a mediator [here](./docs/features/Mediation.md). See the [DIDComm Mediator Service](https://github.com/openwallet-foundation/didcomm-mediator-service) for a "best practices" configuration of an Aries mediator.
+Startup options allow the use of an ACA-Py as a DIDComm [mediator](https://github.com/decentralized-identity/aries-rfcs/tree/main/concepts/0046-mediators-and-relays#summary) using core DIDComm protocols to coordinate its mediation role. Such an ACA-Py instance receives, stores and forwards messages to DIDComm agents that (for example) lack an addressable endpoint on the Internet such as a mobile wallet. A live instance of a public mediator based on ACA-Py is available [here](https://indicio-tech.github.io/mediator/) from [Indicio, PBC](https://indicio.tech). Learn more about deploying a mediator [here](./docs/features/Mediation.md). See the [DIDComm Mediator Service](https://github.com/digital-credential-frameworks/didcomm-mediator-service) for a "best practices" configuration of a DIDComm mediator.
 
 ### Indy Transaction Endorsing
 
@@ -116,14 +122,7 @@ The business logic you use with ACA-Py is limited only by your imagination. Poss
 
 ## Getting Started
 
-For those new to SSI, Wallets, and ACA-Py, there are a couple of Linux Foundation edX courses that provide a good starting point.
-
-- [Identity in Hyperledger: Indy, Aries and Ursa](https://www.edx.org/course/identity-in-hyperledger-aries-indy-and-ursa)
-- [Becoming a Hyperledger Aries Developer](https://www.edx.org/course/becoming-a-hyperledger-aries-developer)
-
-The latter is the most useful for developers wanting to get a solid basis in using ACA-Py and other Aries Frameworks.
-
-Also included here is a much more concise (but less maintained) [Getting Started Guide](./docs/gettingStarted/README.md) that will take you from knowing next to nothing about decentralized identity to developing Aries-based business apps and services. You’ll run an Indy ledger (with no ramp-up time), ACA-Py apps and developer-oriented demos. The guide has a table of contents so you can skip the parts you already know.
+For those new to SSI, Wallets, and ACA-Py, start with the [Getting Started Guide](./docs/gettingStarted/README.md). It will take you from knowing next to nothing about decentralized identity to developing digital credential-based business apps and services. You’ll run an Indy ledger (with no ramp-up time), ACA-Py apps and developer-oriented demos. The guide has a table of contents so you can skip the parts you already know.
 
 ### Understanding the Architecture
 
@@ -159,11 +158,11 @@ any problems you might run into. The
 [Troubleshooting](./docs/testing/Troubleshooting.md) document contains some
 guidance about issues that have been experienced in the past. Feel free to
 submit PRs to supplement the troubleshooting document! Searching the [ACA-Py
-GitHub issues](https://github.com/openwallet-foundation/acapy/issues)
+GitHub issues](https://github.com/digital-credential-frameworks/acapy/issues)
 may uncovers challenges you are having that others have experienced, often
-with solutions. As well, there is the "aca-py"
-channel on the OpenWallet Foundation Discord chat server ([invitation
-here](https://discord.gg/openwalletfoundation)).
+with solutions. As well, there is the ["aca-py"
+channel](https://discord.com/channels/905194001349627914/1572643126034825359)
+on the LF Decentralized Trust Discord server.
 
 ## Credit
 
@@ -181,8 +180,44 @@ Pull requests are welcome! Please read our [contributions guide](./CONTRIBUTING.
 
 ## License
 
-[Apache License Version 2.0](https://github.com/openwallet-foundation/acapy/blob/main/LICENSE)
+[Apache License Version 2.0](https://github.com/digital-credential-frameworks/acapy/blob/main/LICENSE)
 
 ## Governance
 
-The Project Charter for Adaptive Cloud Agent - Python (ACA-py) can be found here: [https://github.com/openwallet-foundation/technical-project-charters/blob/main/aca-py_Technical%20Charter_05-11-2026.pdf](https://github.com/openwallet-foundation/technical-project-charters/blob/main/aca-py_Technical%20Charter_05-11-2026.pdf)
+The Technical Charter for Adaptive Cloud Agent - Python (ACA-Py) is in this repository: [TECHNICAL-CHARTER.pdf](./TECHNICAL-CHARTER.pdf).
+
+<!-- TODO: Add a link to the DCF technical charter when it is available. -->
+
+## Completing the Move to LFDT/DCF
+
+ACA-Py moved from the OpenWallet Foundation to Digital Credential Frameworks (DCF), an
+LF Decentralized Trust (LFDT) project, in December 2026. The following work remains.
+Please open an issue or PR if you can help, or if you find something that is not listed.
+
+**Before the next release**
+
+- [ ] **PyPI:** Update the trusted publisher settings for `acapy-agent` to the new GitHub organization. Publishing a release will fail until this matches.
+- [ ] **Container images:** Confirm that the first images published to `ghcr.io/digital-credential-frameworks` are public and can be pulled.
+- [ ] **LTS branches:** Update the `1.6.lts` and `1.3.lts` branches, including the workflow conditions that name the old organization.
+
+**Builds and tests**
+
+- [ ] **SonarCloud:** Set up the project and token for DCF, then update `sonar-project.properties`, the two Sonar workflows and the badges in this README.
+- [ ] **Coveralls:** Enable `acapy-vc-authn-oidc` in the new organization so that its coverage badge works.
+- [ ] **Interop tests:** Update the ACA-Py URL in the `interop-test-harness` repository, then remove the old URL from `bdd-interop-tests.yml`.
+- [ ] **Image references:** Once DCF images are available, update the Dockerfiles, compose files and documentation in all ACA-Py repositories that use images from the old location.
+
+**Remaining uses of old names**
+
+- [ ] **Default agent label:** Change "Aries Cloud Agent" to an ACA-Py name in `default_context.py`, and regenerate the `open-api` files. Agents without a configured label present this name to others, so note the change in the changelog.
+- [ ] **Demo:** Replace the "Aries" labels in `demo/runners/agent_container.py`.
+- [ ] **Deployment diagrams:** Regenerate the `deploymentModel-*.png` images from their updated `.puml` files.
+- [ ] **`acapy-tools` image:** Decide whether to rename `aries-acapy-tools`.
+- [ ] **`oid4vc` plugin:** Decide whether to rename the `org.openwallet.acapy` Java package used by the Keycloak extension, and replace the old `@hyperledger/aries-askar-nodejs` test dependency.
+
+**Project and community**
+
+- [ ] **Charter:** Add the DCF technical charter when it is available, and review `GOVERNANCE.md` against it.
+- [ ] **Logos:** Add ACA-Py or DCF logos when they are available. Each place that needs one is marked with a `TODO` comment: the documentation sites for ACA-Py, `acapy-plugins` and `acapy-minimal-example`, and the `acapy-vc-authn-oidc` web pages and demo.
+- [ ] **ACA-PUG:** Publish a new home for the ACA-Py Users Group meeting information, and link to it from the documentation.
+- [ ] **LFDT repository requirements:** Add the required README badges (license, OpenSSF Best Practices and OpenSSF Scorecard) where they are missing, add `CONTRIBUTING.md` to `acapy-tools` and `acapy-vc-authn-oidc`, and confirm that linking to `teams.yml` meets the LFDT rules for listing maintainers.

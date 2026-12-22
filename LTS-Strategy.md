@@ -10,7 +10,7 @@ Long-term support definition from wikipedia.org:
 
 ## Motivation
 
-Many of those using ACA-Py rely upon the [Docker images](https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent) which are published nightly and the [releases](https://github.com/openwallet-foundation/acapy/releases). These images contain the project dependencies/libraries which need constant security vulnerability monitoring and patching.
+Many of those using ACA-Py rely upon the [Docker images](https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent) which are published nightly and the [releases](https://github.com/digital-credential-frameworks/acapy/releases). These images contain the project dependencies/libraries which need constant security vulnerability monitoring and patching.
 
 This is one of the factors which motivated setting up the LTS releases which requires the docker images to be scanned regularly and patching them for vulnerabilities.
 
@@ -57,7 +57,7 @@ Features related to ACA-Py capabilities are documented in the [Supported RFCs an
 
 ### Upgrade Testing
 
-The ACA-Py project expects to test and provide guidance on all major/minor upgrades (e.g. 0.11 to 0.12). Other upgrade paths will not be tested and are not guaranteed to work. Consult the [ChangeLog](https://github.com/openwallet-foundation/acapy/blob/main/CHANGELOG.md) and its pointers to release-to-release upgrade information for guidance.
+The ACA-Py project expects to test and provide guidance on all major/minor upgrades (e.g. 0.11 to 0.12). Other upgrade paths will not be tested and are not guaranteed to work. Consult the [ChangeLog](https://github.com/digital-credential-frameworks/acapy/blob/main/CHANGELOG.md) and its pointers to release-to-release upgrade information for guidance.
 
 ## Prior art and alternatives
 

@@ -15,7 +15,7 @@ cloud "The Internet\n" {
     component "Other\nAgents" as others
 }
 
-package "Aries Cloud Agent - Python" as vx {
+package "ACA-Py" as vx {
     package Core as core {
         component "Transport Plugins" as tp
         package  "Conductor" as cond {

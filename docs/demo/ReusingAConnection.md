@@ -5,7 +5,7 @@ connection such that when using [RFC 0023 DID Exchange] to establish a
 connection with an agent with which you already have a connection, you can reuse
 the existing connection instead of creating a new one. This is something you
 couldn't do a with the older [RFC 0160 Connection Protocol] that we used in the
-early days of Aries. It was a pain, and made for a lousy user experience, as on
+early days of DIDComm. It was a pain, and made for a lousy user experience, as on
 every visit to an existing contact, the invitee got a new connection.
 
 The requirements on your invitations (such as in the example below) are:
@@ -69,7 +69,7 @@ example invitation above, the DID is a `did:peer` DID that is resolvable without
 requiring a public ledger. The DID could also be a [Peer DID] of types 2 or 4,
 which encode the entire DIDDoc contents into the DID identifier (thus they are
 "resolvable DIDs"). What cannot be used is either the old "unqualified" DIDs
-that were commonly used in Aries prior to 2024, and [Peer DID] type 1. Both of
+that were commonly used with DIDComm prior to 2024, and [Peer DID] type 1. Both of
 those have DID types include both an identifier and a DIDDoc in the `services`
 item of the Out of Band invitation. As noted in the Out of Band specification,
 `reuse` cannot be used with such DID types even if the contents are the same.

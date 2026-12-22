@@ -124,7 +124,7 @@ Applications can subscribe to these events via the WebSocket or webhooks event s
 ---
 
 **Contributor Note:**  
-Tested with BC Wallet & Hologram apps. Reuse functionality has been confirmed to work with `did:peer:2` (see [Issue #3532](https://github.com/hyperledger/aries-cloudagent-python/issues/3532)).
+Tested with BC Wallet & Hologram apps. Reuse functionality has been confirmed to work with `did:peer:2` (see [Issue #3532](https://github.com/digital-credential-frameworks/acapy/issues/3532)).
 
 For more information on Qualified DIDs (e.g., `did:peer:2`, `did:peer:4`), visit the [Qualified DIDs Documentation](https://aca-py.org/latest/features/QualifiedDIDs/).
 

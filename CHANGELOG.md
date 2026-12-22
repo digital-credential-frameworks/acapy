@@ -1,5 +1,12 @@
 # ACA-Py Changelog
 
+> **Project move:** In December 2026, after release 1.8.0, ACA-Py moved from the
+> OpenWallet Foundation to [Digital Credential Frameworks](https://github.com/digital-credential-frameworks) (DCF),
+> an LF Decentralized Trust project. Images for later releases are published to
+> `ghcr.io/digital-credential-frameworks/acapy-agent`; images for earlier releases
+> remain at `ghcr.io/openwallet-foundation/acapy-agent`. Links in the entries for
+> 1.8.0 and earlier use the former GitHub organization and are redirected by GitHub.
+
 ## 1.8.0
 
 ### November 27, 2026

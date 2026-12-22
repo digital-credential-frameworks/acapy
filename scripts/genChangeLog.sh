@@ -29,7 +29,7 @@ SED_ARGS=(
    -e "s/\\\t/ /g"
    -e "s/\"//g"
    -e "s/WwW /\[\\\#/"
-   -e "s# XxX #\\](https://github.com/openwallet-foundation/acapy/pull/#"
+   -e "s# XxX #\\](https://github.com/digital-credential-frameworks/acapy/pull/#"
    -e "s/ YyY /) \\[/"
    -e "s# ZzZ #\\](https://github.com/#"
    -e "s/$/)/"
@@ -46,7 +46,7 @@ if [ "${BRANCH}" == "main" ]; then
    now=$(date +%Y-%m-%d)
    echo ""
    echo "- Dependabot PRs"
-   echo "  - [Link to list of Dependabot PRs in this release](https://github.com/openwallet-foundation/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A${1}..${now}+author%3Aapp%2Fdependabot+)"
+   echo "  - [Link to list of Dependabot PRs in this release](https://github.com/digital-credential-frameworks/acapy/pulls?q=is%3Apr+is%3Amerged+merged%3A${1}..${now}+author%3Aapp%2Fdependabot+)"
    echo ""
 fi
 echo "Here are the latest issue and pull request numbers:"

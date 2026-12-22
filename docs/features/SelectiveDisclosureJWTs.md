@@ -118,7 +118,7 @@ The `sd_jwt_sign()` method:
   - Separates list splices if necessary
   - Sorts the `sd_list` so that the claims deepest in the structure are handled first
     - Since we will wrap the selectively disclosable claim keys, the JSON paths for nested structures do not work properly when the claim key is wrapped in an object
-- Uses the JSON paths in the `sd_list` to find each selectively disclosable claim and wrap it in the `SDObj` defined by the [sd-jwt Python library](https://github.com/openwallet-foundation-labs/sd-jwt-python) and removes/replaces the original entry
+- Uses the JSON paths in the `sd_list` to find each selectively disclosable claim and wrap it in the `SDObj` defined by the [sd-jwt Python library](https://pypi.org/project/sd-jwt/) and removes/replaces the original entry
   - For list items, the element itself is wrapped
   - For other objects, the dictionary key is wrapped
 - With this modified payload, the `SDJWTIssuerACAPy.issue()` method:

@@ -1,6 +1,6 @@
 # Verifiable Credential Data Integrity (VC-DI) Credentials in ACA-Py<!-- omit in toc -->
 
-This document outlines a new functionality within Aries Agent that facilitates the issuance of credentials and presentations in compliance with the W3C standard.
+This document outlines a new functionality within ACA-Py that facilitates the issuance of credentials and presentations in compliance with the W3C standard.
 
 ## Table of Contents<!-- omit in toc -->
 
