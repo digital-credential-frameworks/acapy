@@ -8,15 +8,19 @@ critical to the adoption of not only ACA-Py but also decentralized trust/SSI
 more generally.
 
 Recognizing how critical these images are to the success of ACA-Py and
-consistent with the OpenWallet Foundation's commitment to open collaboration, container images
-are now built and published directly from the Aries Cloud Agent - Python project
+consistent with the LF Decentralized Trust's commitment to open collaboration, container images
+are now built and published directly from the ACA-Py project
 repository and made available through the [Github Packages Container
 Registry](https://ghcr.io).
 
 ## Image
 
-This project builds and publishes the `ghcr.io/openwallet-foundation/acapy-agent` image.
+This project builds and publishes the `ghcr.io/digital-credential-frameworks/acapy-agent` image.
 Multiple variants are available; see [Tags](#tags).
+
+Images for ACA-Py releases up to 1.8.0 (and LTS releases up to 1.6.3 and 1.3.7) were published
+before the project moved to Digital Credential Frameworks. They remain at
+`ghcr.io/openwallet-foundation/acapy-agent`.
 
 ### Tags
 
@@ -25,7 +29,7 @@ end, there are multiple variants of ACA-Py built to suit the needs of a variety
 of environments and workflows. The following variants exist:
 
 - "Standard" - The default configuration of ACA-Py, including:
-  - Aries Askar for secure storage
+  - Askar for secure storage
   - Indy VDR for Indy ledger communication
   - AnonCreds Rust for AnonCreds
 
@@ -38,7 +42,7 @@ Standard image is outside of the scope of this document.
 The ACA-Py images built by this project are tagged to indicate which of the
 above variants it is. Other tags may also be generated for use by developers.
 
-Click [here](https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged) to see a current list of the tagged images available for ACA-Py in.
+Click [here](https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged) to see a current list of the tagged images available for ACA-Py.
 
 The following is the ACA-Py comntainer images tagging format. In each of the following, `pyV.vv` is the base Python image being used (e.g. `py3.12`):
 
@@ -83,7 +87,7 @@ variants and between the BC Gov ACA-Py images.
   when manually triggered; builds and pushes the Standard ACA-Py variant to the
   Github Container Registry.
 - BDD Integration Tests (`.github/workflows/BDDTests.yml`) - Run on pull
-  requests (to the openwallet-foundation fork only); runs BDD integration tests.
+  requests (to the digital-credential-frameworks repository only); runs BDD integration tests.
 - Format (`.github/workflows/format.yml`) - Run on pull requests;
   checks formatting of files modified by the PR.
 - CodeQL (`.github/workflows/codeql.yml`) - Run on pull requests; performs

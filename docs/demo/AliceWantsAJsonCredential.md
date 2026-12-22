@@ -9,7 +9,7 @@ The JSON-LD support is documented [here](../features/JsonLdCredentials.md) - thi
 Clone this repository to a directory on your local:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy.git
+git clone https://github.com/digital-credential-frameworks/acapy.git
 cd acapy/demo
 ```
 

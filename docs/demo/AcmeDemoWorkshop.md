@@ -3,7 +3,7 @@
 
 In this workshop we will add some functionality to a third participant in the Alice/Faber drama - namely, Acme Inc.  After completing her education at Faber College, Alice is going to apply for a job at Acme Inc.  To do this she must provide proof of education (once she has completed the interview and other non-Indy tasks), and then Acme will issue her an employment credential.
 
-Note that an updated Acme controller is available here: [https://github.com/openwallet-foundation/acapy/blob/acme_workshop/demo/runners/acme.py](https://github.com/openwallet-foundation/acapy/blob/acme_workshop/demo/runners/acme.py) if you just want to skip ahead ...
+Note that an updated Acme controller is available here: [https://github.com/digital-credential-frameworks/acapy/blob/acme_workshop/demo/runners/acme.py](https://github.com/digital-credential-frameworks/acapy/blob/acme_workshop/demo/runners/acme.py) if you just want to skip ahead ...
 
 
 ## Preview of the Acme Controller
@@ -15,7 +15,7 @@ To run the Acme controller template, first run Alice and Faber so that Alice can
 Open 2 bash shells, and in each run:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy.git
+git clone https://github.com/digital-credential-frameworks/acapy.git
 cd acapy/demo
 ```
 

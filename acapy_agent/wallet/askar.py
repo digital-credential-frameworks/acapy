@@ -1,4 +1,4 @@
-"""Aries-Askar implementation of BaseWallet interface."""
+"""Askar implementation of BaseWallet interface."""
 
 import asyncio
 import json
@@ -32,7 +32,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class AskarWallet(BaseWallet):
-    """Aries-Askar wallet implementation."""
+    """Askar wallet implementation."""
 
     def __init__(self, session: AskarProfileSession):
         """Initialize a new `AskarWallet` instance.

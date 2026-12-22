@@ -51,7 +51,7 @@ for some reason. When a credential revocation is published, ACA-Py (via indy-sdk
 or askar/credx) updates the revocation state in the wallet as well as on the
 ledger.  The revocation state is dependant on whatever the previous revocation
 state is/was, so if the ledger and wallet are mis-matched the publish will fail.
-([PR #1804](https://github.com/openwallet-foundation/acapy/issues/1804) (merged) mitigates but probably doesn't completely
+([PR #1804](https://github.com/digital-credential-frameworks/acapy/issues/1804) (merged) mitigates but probably doesn't completely
 eliminate this from happening).
 
 For example, in case we've seen, the write RevRegEntry transaction failed at the
@@ -97,7 +97,7 @@ switching to multi-ledger (as described
 Note that this is one reason how this "out of sync" scenario can occur, but
 there may be others.
 
-We add an integration test that demonstrates/tests this issue [here](https://github.com/openwallet-foundation/acapy/blob/main/demo/features/taa-txn-author-acceptance.feature#L67).
+We add an integration test that demonstrates/tests this issue [here](https://github.com/digital-credential-frameworks/acapy/blob/main/demo/features/taa-txn-author-acceptance.feature#L67).
 
 To run the scenario either manually or using the integration tests, you can do the following:
 

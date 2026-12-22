@@ -12,10 +12,12 @@ A Helm chart to deploy A Cloud Agent - Python.
 
 ## Installing the Chart
 
+> **Note:** The `acapy` chart is published from the [digital-credential-frameworks/helm-charts](https://github.com/digital-credential-frameworks/helm-charts/tree/main/charts/acapy) repository.
+
 To install the chart with the release name `my-release`:
 
 ```console
-helm repo add acapy	https://openwallet-foundation.github.io/acapy/
+helm repo add acapy	https://digital-credential-frameworks.github.io/helm-charts
 helm install my-release acapy/acapy
 ```
 

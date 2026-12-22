@@ -33,7 +33,7 @@ This demo also introduces revocation of credentials.
 
 This demo can be run on your local machine or on Play with Docker (PWD), and will demonstrate credential exchange and proof exchange as well as revocation with a mobile agent. Both approaches (running locally and on PWD) will be described, for the most part the commands are the same, but there are a couple of different parameters you need to provide when starting up.
 
-If you are not familiar with how revocation is currently implemented in Hyperledger Indy, [this article](https://github.com/hyperledger/indy-hipe/tree/master/text/0011-cred-revocation) provides a good background on the technique. A challenge with revocation as it is currently implemented in Hyperledger Indy is the need for the prover (the agent creating the proof) to download tails files associated with the credentials it holds.
+If you are not familiar with how revocation is currently implemented in Hyperledger Indy, [this article](https://github.com/hyperledger-indy/indy-hipe/tree/main/text/0011-cred-revocation) provides a good background on the technique. A challenge with revocation as it is currently implemented in Hyperledger Indy is the need for the prover (the agent creating the proof) to download tails files associated with the credentials it holds.
 
 ### Get a mobile agent
 
@@ -44,7 +44,7 @@ Of course for this, you need to have a mobile agent. To find, install and setup 
 Open a new bash shell and in a project directory run the following:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy.git
+git clone https://github.com/digital-credential-frameworks/acapy.git
 cd acapy/demo
 ```
 
@@ -112,7 +112,7 @@ Once ngrok is installed, create a tunnel to your local machine:
 ngrok http 8020
 ```
 
-This service is used for your local aca-py agent - it is the endpoint that is advertised for other Aries agents to connect to.
+This service is used for your local aca-py agent - it is the endpoint that is advertised for other agents to connect to.
 
 You will see something like this:
 
@@ -134,7 +134,7 @@ To run the necessary terminal sessions in your browser, go to the Docker playgro
 Open a new bash shell and in a project directory run the following:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy.git
+git clone https://github.com/digital-credential-frameworks/acapy.git
 cd acapy/demo
 ```
 
@@ -230,7 +230,7 @@ Use the ngrok url for the tails server that you noted earlier.
 
 #### Waiting for the Faber agent to start ...
 
-The `Preparing agent image...` step on the first run takes a bit of time, so while we wait, let's look at the details of the commands. Running Faber is similar to the instructions in the [Aries OpenAPI Demo](./OpenAPIDemo.md) "Play with Docker" section, except:
+The `Preparing agent image...` step on the first run takes a bit of time, so while we wait, let's look at the details of the commands. Running Faber is similar to the instructions in the [ACA-Py OpenAPI Demo](./OpenAPIDemo.md) "Play with Docker" section, except:
 
 - We are using the BCovrin Test network because that is a network that the mobile agents can be configured to use.
 - We are running in "auto" mode, so we will make no manual acknowledgements.

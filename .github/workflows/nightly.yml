@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   tests:
-    if: github.repository_owner == 'openwallet-foundation' || github.event_name == 'workflow_dispatch'
+    if: github.repository_owner == 'digital-credential-frameworks' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -37,7 +37,7 @@ jobs:
     outputs:
       commits_today: ${{ steps.commits.outputs.commits_today }}
       date: ${{ steps.date.outputs.date }}
-    if: github.repository_owner == 'openwallet-foundation' || github.event_name == 'workflow_dispatch'
+    if: github.repository_owner == 'digital-credential-frameworks' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - name: Print Latest Commit

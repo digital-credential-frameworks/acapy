@@ -1,4 +1,4 @@
-"""Aries-Askar implementation of BaseStorage interface."""
+"""Askar implementation of BaseStorage interface."""
 
 from typing import Mapping, Optional, Sequence
 
@@ -22,7 +22,7 @@ from .record import StorageRecord
 
 
 class AskarStorage(BaseStorage):
-    """Aries-Askar Non-Secrets interface."""
+    """Askar Non-Secrets interface."""
 
     def __init__(self, session: AskarProfileSession):
         """Initialize an `AskarStorage` instance.

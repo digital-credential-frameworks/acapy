@@ -61,7 +61,7 @@ There are no anoncreds-specific integration tests, for the new anoncreds functio
 
 Everything should just work!!!
 
-Theoretically AATH should work with anoncreds as well, by setting the wallet type (see [https://github.com/openwallet-foundation/owl-agent-test-harness#extra-backchannel-specific-parameters](https://github.com/openwallet-foundation/owl-agent-test-harness#extra-backchannel-specific-parameters)).
+Theoretically ITH should work with anoncreds as well, by setting the wallet type (see [https://github.com/digital-credential-frameworks/interop-test-harness#extra-backchannel-specific-parameters](https://github.com/digital-credential-frameworks/interop-test-harness#extra-backchannel-specific-parameters)).
 
 ## Revocation (new in anoncreds)
 
@@ -74,7 +74,7 @@ The changes are significant.  Notably:
 The Tails File changes are minimal -- nothing about the file itself changed.  What changed:
 
 - the tails-file-server can be published to WITHOUT knowing the ID of the RevRegEntry, since that is not known when the tails file is generated/published.  See: [https://github.com/bcgov/indy-tails-server/pull/53](https://github.com/bcgov/indy-tails-server/pull/53) -- basically, by publishing based on the hash.
-- The tails-file is not needed by the issuer after generation. It used to be needed for issuing and revoking credentials. Those are now done without the tails file. See: [https://github.com/openwallet-foundation/acapy/pull/2302/files](https://github.com/openwallet-foundation/acapy/pull/2302/files). That code is already in Main, so you should have it.
+- The tails-file is not needed by the issuer after generation. It used to be needed for issuing and revoking credentials. Those are now done without the tails file. See: [https://github.com/digital-credential-frameworks/acapy/pull/2302/files](https://github.com/digital-credential-frameworks/acapy/pull/2302/files). That code is already in Main, so you should have it.
 
 ## Outstanding work
 

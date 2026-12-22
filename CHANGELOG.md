@@ -1,5 +1,12 @@
 # Aries Cloud Agent Python Changelog
 
+> **Project move:** In December 2026, after release 1.3.7, ACA-Py moved from the
+> OpenWallet Foundation to [Digital Credential Frameworks](https://github.com/digital-credential-frameworks) (DCF),
+> an LF Decentralized Trust project. Images for later 1.3 LTS releases are published to
+> `ghcr.io/digital-credential-frameworks/acapy-agent`; images for earlier releases
+> remain at `ghcr.io/openwallet-foundation/acapy-agent`. Links in the entries for
+> 1.3.7 and earlier use the former GitHub organization and are redirected by GitHub.
+
 ## 1.3.7
 
 ### November 30, 2026

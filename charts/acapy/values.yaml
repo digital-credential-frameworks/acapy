@@ -63,7 +63,7 @@ replicaCount: 1
 updateStrategy:
   type: RollingUpdate
 ## AcaPy image version
-## ref: https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent
+## ref: https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent
 ## @param image.registry [default: REGISTRY_NAME] AcaPy image registry
 ## @param image.repository [default: REPOSITORY_NAME/AcaPy] AcaPy Image name
 ## @skip image.tag AcaPy Image tag

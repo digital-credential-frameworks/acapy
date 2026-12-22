@@ -40,7 +40,7 @@ The Alice/Faber demo is the (in)famous first verifiable credentials demo. Alice,
 In your browser, go to the docker playground service [Play with Docker](https://labs.play-with-docker.com/). On the title screen, click "Start". On the next screen, click (in the left menu) "+Add a new instance".  That will start up a terminal in your browser. Run the following commands to start the Faber agent:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy
+git clone https://github.com/digital-credential-frameworks/acapy
 cd acapy/demo
 LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo faber
 ```
@@ -48,7 +48,7 @@ LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo faber
 Now to start Alice's agent. Click the "+Add a new instance" button again to open another terminal session. Run the following commands to start Alice's agent:
 
 ```bash
-git clone https://github.com/openwallet-foundation/acapy
+git clone https://github.com/digital-credential-frameworks/acapy
 cd acapy/demo
 LEDGER_URL=http://test.bcovrin.vonx.io ./run_demo alice
 ```
@@ -94,7 +94,7 @@ We assume you have a running Python 3 environment.  To install the prerequisites
 pip3 install -r demo/requirements.txt
 ```
 
-While that process will include the installation of the Indy python prerequisite, you still have to build and install the `libindy` code for your platform. Follow the [installation instructions](https://github.com/hyperledger/indy-sdk#installing-the-sdk) in the indy-sdk repo for your platform.
+While that process will include the installation of the Indy python prerequisite, you still have to build and install the `libindy` code for your platform. Follow the [installation instructions](https://github.com/hyperledger-indy/indy-sdk#installing-the-sdk) in the indy-sdk repo for your platform.
 
 #### Start a local Indy ledger
 
@@ -106,9 +106,9 @@ We strongly recommend you use Docker for the local Indy network until you really
 
 > Assuming you followed our advice and are using a VON Network instance of Hyperledger Indy, you can ignore this section. If you started the Indy ledger **without** using VON Network, this information might be helpful.
 
-An Aries agent (or other client) connecting to an Indy ledger must know the contents of the `genesis` file for the ledger. The genesis file lets the agent/client know the IP addresses of the initial nodes of the ledger, and the agent/client sends ledger requests to those IP addresses. When using the `indy-sdk` ledger, look for the instructions in that repo for how to find/update the ledger genesis file, and note the path to that file on your local system.
+An agent (or other client) connecting to an Indy ledger must know the contents of the `genesis` file for the ledger. The genesis file lets the agent/client know the IP addresses of the initial nodes of the ledger, and the agent/client sends ledger requests to those IP addresses. When using the `indy-sdk` ledger, look for the instructions in that repo for how to find/update the ledger genesis file, and note the path to that file on your local system.
 
-The environment variable `GENESIS_FILE` is used to let the Aries demo agents know the location of the genesis file. Use the path to that file as value of the `GENESIS_FILE` environment variable in the instructions below. You might want to copy that file to be local to the demo so the path is shorter.
+The environment variable `GENESIS_FILE` is used to let the ACA-Py demo agents know the location of the genesis file. Use the path to that file as value of the `GENESIS_FILE` environment variable in the instructions below. You might want to copy that file to be local to the demo so the path is shorter.
 
 #### Run a local Postgres instance
 
@@ -132,7 +132,7 @@ GENESIS_FILE=/path/to/local-genesis.txt PORT=9000 REGISTER_NEW_DIDS=true python 
 
 With the rest of the pieces running, you can run the Alice and Faber controllers and agents. To do so, `cd` into the `demo` folder your clone of this repo in two terminal windows.
 
-If you are using a VON Network instance of Hyperledger, run the following commands:
+If you are using a VON Network instance of Hyperledger Indy, run the following commands:
 
 ``` bash
 DEFAULT_POSTGRES=true python3 -m runners.faber --port 8020
@@ -160,7 +160,7 @@ If the demo fails with an error that references the genesis file, a timeout conn
 
 - Review the instructions for running the ledger with `indy-sdk`. Is it running properly?
 - Is the `/path/to/local-genesis.txt` file correct in your start commands?
-- Look at the IP addresses in the genesis file you are using, and make sure that those IP addresses are accessible from the location you are running the Aries demo
+- Look at the IP addresses in the genesis file you are using, and make sure that those IP addresses are accessible from the location you are running the ACA-Py demo
 - Check to make sure that all of the nodes of the ledger started. We've seen examples of only some of the nodes starting up, triggering an Indy `307` error.
 
 ### Follow The Script
@@ -377,15 +377,15 @@ You can inspect the additional multi-tenancy admin API's (i.e. the "agency API" 
 Note that with multi-tenancy enabled:
 
 - The "base" wallet will have access to this new "agency API" - the agent's admin key, if enabled, must be provided in a header
-- "Base wallet" API calls are handled [here](https://github.com/openwallet-foundation/acapy/blob/244194e68330835e5e2e53cc6c2993899d2437fb/demo/runners/support/agent.py#L606)
-- The "sub-wallets" will have access to the "normal" ACA-Py admin API - to identify the sub-wallet, a JWT token must be provided, this token is created upon creation of the new wallet (see: [this code here](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/support/agent.py#L378))
-- "Sub-wallet" API calls are handled [here](https://github.com/openwallet-foundation/acapy/blob/244194e68330835e5e2e53cc6c2993899d2437fb/demo/runners/support/agent.py#L632)
+- "Base wallet" API calls are handled [here](https://github.com/digital-credential-frameworks/acapy/blob/244194e68330835e5e2e53cc6c2993899d2437fb/demo/runners/support/agent.py#L606)
+- The "sub-wallets" will have access to the "normal" ACA-Py admin API - to identify the sub-wallet, a JWT token must be provided, this token is created upon creation of the new wallet (see: [this code here](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/support/agent.py#L378))
+- "Sub-wallet" API calls are handled [here](https://github.com/digital-credential-frameworks/acapy/blob/244194e68330835e5e2e53cc6c2993899d2437fb/demo/runners/support/agent.py#L632)
 
-Documentation on ACA-Py's multi-tenancy support can be found [here](https://github.com/openwallet-foundation/acapy/blob/main/docs/features/Multitenancy.md).
+Documentation on ACA-Py's multi-tenancy support can be found [here](https://github.com/digital-credential-frameworks/acapy/blob/main/docs/features/Multitenancy.md).
 
 ### Multi-tenancy *with Mediation*
 
-There are two options for configuring mediation with multi-tenancy, documented [here](https://github.com/openwallet-foundation/acapy/blob/main/docs/features/Multitenancy.md#mediation).
+There are two options for configuring mediation with multi-tenancy, documented [here](https://github.com/digital-credential-frameworks/acapy/blob/main/docs/features/Multitenancy.md#mediation).
 
 This demo implements option #2 - each sub-wallet is configured with a separate connection to the mediator.
 
@@ -433,7 +433,7 @@ Run Command:
 
 These Alice and Faber scripts (in the `demo/runners` folder) implement the controller and run the agent as a sub-process (see the documentation for `aca-py`). The controller publishes a REST service to receive web hook callbacks from their agent. Note that this architecture, running the agent as a sub-process, is a variation on the documented architecture of running the controller and agent as separate processes/containers.
 
-The controllers for this demo can be found in the [alice.py](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/alice.py) and [faber.py](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/faber.py) files. Alice and Faber are instances of the agent class found in [agent.py](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/support/agent.py).
+The controllers for this demo can be found in the [alice.py](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/alice.py) and [faber.py](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/faber.py) files. Alice and Faber are instances of the agent class found in [agent.py](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/support/agent.py).
 
 ## OpenAPI (Swagger) Demo
 
@@ -441,7 +441,7 @@ Developing an ACA-Py controller is much like developing a web app that uses a RE
 
 ## Performance Demo
 
-Another example in the `demo/runners` folder is [performance.py](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/performance.py), that is used to test out the performance of interacting agents. The script starts up agents for Alice and Faber, initializes them, and then runs through an interaction some number of times. In this case, Faber issues a credential to Alice 300 times.
+Another example in the `demo/runners` folder is [performance.py](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/performance.py), that is used to test out the performance of interacting agents. The script starts up agents for Alice and Faber, initializes them, and then runs through an interaction some number of times. In this case, Faber issues a credential to Alice 300 times.
 
 To run the demo, make sure that you shut down any running Alice/Faber agents. Then, follow the same steps to start the Alice/Faber demo, but:
 
@@ -482,7 +482,7 @@ Now that you have a solid foundation in using ACA-Py, time for a coding challeng
 - ACME requesting a proof of her College degree
 - ACME issuing Alice a credential after she is hired.
 
-The framework for the code is in the [acme.py](https://github.com/openwallet-foundation/acapy/tree/main/demo/runners/acme.py) file, but the code is incomplete. Using the knowledge you gained from running demo and viewing the alice.py and faber.py code, fill in the blanks for the code.  When you are ready to test your work:
+The framework for the code is in the [acme.py](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/runners/acme.py) file, but the code is incomplete. Using the knowledge you gained from running demo and viewing the alice.py and faber.py code, fill in the blanks for the code.  When you are ready to test your work:
 
 - Use the instructions above to start the Alice/Faber demo (above).
 - Start another terminal session and run the same commands as for "Alice", but replace "alice" with "acme".

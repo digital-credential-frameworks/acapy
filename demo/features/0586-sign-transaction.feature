@@ -1,5 +1,5 @@
 @RFC0586
-Feature: RFC 0586 Aries sign (endorse) transactions functions
+Feature: RFC 0586 sign (endorse) transactions functions
 
    @T001-RFC0586
    Scenario Outline: endorse a transaction and write to the ledger
