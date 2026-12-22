@@ -34,7 +34,7 @@ BBS+ credentials offer a lot of privacy preserving features over non-ZKP credent
 Some other resources that can help you get started with BBS+ credentials:
 
 - [BBS+ Signatures](https://w3c.github.io/vc-di-bbs/)
-- [Video: BBS+ Credential Exchange in Aries](https://www.youtube.com/watch?v=LC0OXAir3Qw)
+- [Video: BBS+ Credential Exchange](https://www.youtube.com/watch?v=LC0OXAir3Qw)
 
 ## Preparing to Issue a Credential
 

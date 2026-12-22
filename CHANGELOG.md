@@ -1,4 +1,4 @@
-# Aries Cloud Agent Python Changelog
+# Adaptive Cloud Agent Python Changelog
 
 > **Project move:** In December 2026, after release 1.3.7, ACA-Py moved from the
 > OpenWallet Foundation to [Digital Credential Frameworks](https://github.com/digital-credential-frameworks) (DCF),
