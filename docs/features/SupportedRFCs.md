@@ -16,7 +16,7 @@ welcome! If you have any questions, please contact us on the #aca-py channel on
 ## AIP Support and Interoperability
 
 See the [Interop Test Harness](https://github.com/digital-credential-frameworks/interop-test-harness) and the
-[Aries Interoperability Status](https://aries-interop.info) for daily interoperability test run results between
+[Interoperability Status](https://digital-credential-frameworks.github.io/interop-test-harness) for daily interoperability test run results between
 ACA-Py and other decentralized trust Frameworks and Agents.
 
 | AIP Version | Supported | Notes |
@@ -48,7 +48,7 @@ A summary of the Aries Interop Profiles and Aries RFCs supported in ACA-Py can b
 | Issuer   | :white_check_mark:        |            |
 | Holder   | :white_check_mark:        |            |
 | Verifier | :white_check_mark:        |            |
-| Mediator Service | :white_check_mark:        | See the [didcomm-mediator-service](https://github.com/digital-credential-frameworks/didcomm-mediator-service), a pre-configured, production ready DIDComm Mediator Service based on a released version of ACA-Py. |
+| Mediator Service | :white_check_mark:        | See the [acapy-didcomm-mediator](https://github.com/digital-credential-frameworks/acapy-didcomm-mediator), a pre-configured, production ready DIDComm Mediator Service based on a released version of ACA-Py. |
 | Mediator Client | :white_check_mark: | |
 | Indy Transaction Author | :white_check_mark:        |    |
 | Indy Transaction Endorser | :white_check_mark:  | |
