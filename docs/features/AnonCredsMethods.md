@@ -25,14 +25,14 @@ for how to get help as you work through this.
 ## Create a Plugin
 
 We recommend that if you are adding a new AnonCreds method, you do so by creating an ACA-Py plugin.
-See the documentation on [ACA-Py plugins] and use the set of plugins available in the [aries-acapy-plugins]
+See the documentation on [ACA-Py plugins] and use the set of plugins available in the [acapy-plugins]
 repository to help you get started. When you finish your AnonCreds method, we recommend that you publish the plugin
-in the [aries-acapy-plugins] repository. If you think that the AnonCreds method you create should
+in the [acapy-plugins] repository. If you think that the AnonCreds method you create should
 be part of ACA-Py core, get your plugin complete and raise the question of adding it to ACA-Py. The
 Maintainers will be happy to discuss the merits of the idea. No promises though.
 
 [ACA-Py plugins]: ./PlugIns.md
-[aries-acapy-plugins]: https://github.com/digital-credential-frameworks/acapy-plugins
+[acapy-plugins]: https://github.com/digital-credential-frameworks/acapy-plugins
 
 Your AnonCreds plugin will have an [initialization routine] that will register your AnonCreds
 implementation. It will be registering the identifiers that your method will be using such. It
