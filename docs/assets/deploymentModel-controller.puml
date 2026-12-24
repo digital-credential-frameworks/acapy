@@ -17,7 +17,7 @@ cloud "The Internet" {
     component "Other Agents" as others
 }
 '/
-package "Aries Cloud Agent" as ica {
+package "ACA-Py" as ica {
 /'
     package Core as core {
         component "Transport Plugins" as tp

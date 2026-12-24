@@ -116,16 +116,16 @@ cd docs; cp -r ../docker_agent .; rm -rf generated; docker run -it --rm -v .:/do
 10. Immediately after the PR is merged, create a new GitHub tag representing the
    version. The tag name and title of the release should be the same as the
    version in
-   [pyproject.toml](https://github.com/openwallet-foundation/acapy/tree/main/pyproject.toml).
+   [pyproject.toml](https://github.com/digital-credential-frameworks/acapy/tree/main/pyproject.toml).
    Use the "Generate Release Notes" capability to get a sequential listing of
    the PRs in the release, to complement the manually curated Changelog. Verify
    on PyPi that the version is published.
 
 11. New images for the release are automatically published by the GitHubAction
    Workflow: [publish.yml]. The action is triggered when a release is tagged, so
-   no manual action is needed. Images are published in the [OpenWallet
-   Foundation Package Repository under
-   acapy-agent](https://github.com/openwallet-foundation/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged).
+   no manual action is needed. Images are published in the [Digital
+   Credential Frameworks Package Repository under
+   acapy-agent](https://github.com/digital-credential-frameworks/acapy/pkgs/container/acapy-agent/versions?filters%5Bversion_type%5D=tagged).
 
    **Image Tagging Strategy:**
    
@@ -161,7 +161,7 @@ cd docs; cp -r ../docker_agent .; rm -rf generated; docker run -it --rm -v .:/do
    Additional information about that process and some related maintenance
    activities that are needed from time to time can be found in the [Managing the ACA-Py Documentation Site] document.
 
-[publish.yml]: https://github.com/openwallet-foundation/acapy/blob/main/.github/workflows/publish.yml
+[publish.yml]: https://github.com/digital-credential-frameworks/acapy/blob/main/.github/workflows/publish.yml
 
 12. When a new release is tagged, create a new branch at the same commit with
     the branch name in the format `docs-v<version>`, for example, `docs-v1.8.0`.
@@ -173,17 +173,17 @@ cd docs; cp -r ../docker_agent .; rm -rf generated; docker run -it --rm -v .:/do
     publishing process and some related maintenance activities that are needed
     from time to time can be found in the [Managing the ACA-Py Documentation Site] document.
 
-[publish-docs]: https://github.com/openwallet-foundation/acapy/blob/main/.github/workflows/publish-docs.yml
+[publish-docs]: https://github.com/digital-credential-frameworks/acapy/blob/main/.github/workflows/publish-docs.yml
 [Managing the ACA-Py Documentation Site]: Managing-ACA-Py-Doc-Site.md
 [https://aca-py.org]: https://aca-py.org
 
 13. Perform local testing of an RC release using [ACA-Py
-    Plugins](https://github.com/openwallet-foundation/acapy-plugins). Once a
+    Plugins](https://github.com/digital-credential-frameworks/acapy-plugins). Once a
     Release Candidate (RC) has been published, a script in the [ACA-Py
-    Plugins](https://github.com/openwallet-foundation/acapy-plugins) repo
+    Plugins](https://github.com/digital-credential-frameworks/acapy-plugins) repo
     `test_acapy_version.py` can be run locally to test the release artifacts with all
     of the plugins. See the documentation about this in the [ACA-Py Plugins
-    README](https://github.com/openwallet-foundation/acapy-plugins/blob/main/README.md#testing-an-aca-py-release-candidate)
+    README](https://github.com/digital-credential-frameworks/acapy-plugins/blob/main/README.md#testing-an-aca-py-release-candidate)
 
 14. Update the [ACA-Py Read The Docs site] by logging into Read The Docs
     administration site, building a new "latest" (main branch) and activating

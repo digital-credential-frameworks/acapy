@@ -573,7 +573,7 @@ class ConnRecord(BaseRecord):
 
         # Drop DID Document and key-lookup records tied to their DID. These are
         # connection-scoped leftovers that otherwise accumulate for short-lived
-        # connections (see openwallet-foundation/acapy#4124).
+        # connections (see digital-credential-frameworks/acapy#4124).
         if self.their_did:
             for did in self._did_storage_aliases(self.their_did):
                 await storage.delete_all_records(self.RECORD_TYPE_DID_DOC, {"did": did})

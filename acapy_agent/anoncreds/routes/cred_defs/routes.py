@@ -190,7 +190,7 @@ def post_process_routes(app: web.Application) -> None:
             "description": "AnonCreds credential definition management",
             "externalDocs": {
                 "description": "Specification",
-                "url": "https://hyperledger.github.io/anoncreds-spec",
+                "url": "https://anoncreds.github.io/anoncreds-spec",
             },
         }
     )

@@ -354,7 +354,7 @@ ACA-Py's `--oauth-jwks-uri` can still use the internal Docker network hostname f
 
 ## Demo: Docker Compose with Keycloak
 
-A self-contained demo is provided in [`demo/demo-authserver/`](https://github.com/openwallet-foundation/acapy/tree/main/demo/demo-authserver). It starts three services:
+A self-contained demo is provided in [`demo/demo-authserver/`](https://github.com/digital-credential-frameworks/acapy/tree/main/demo/demo-authserver). It starts three services:
 
 | Service | Image | Purpose |
 |---|---|---|

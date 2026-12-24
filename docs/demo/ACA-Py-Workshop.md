@@ -45,14 +45,14 @@ Jump in!
 
 ## Lab 1: Getting a Traction Tenant Agent and Mobile Wallet
 
-Let’s start by getting your two agents — an Aries Mobile Wallet and an Aries Issuer/Verifier agent.
+Let’s start by getting your two agents — a Mobile Wallet and an Issuer/Verifier agent.
 
 ### Lab 1: Steps to Follow
 
-1. Get a compatible Aries Mobile Wallet to use with your Aries Traction tenant. There are a number to choose from.  We suggest that you use one of these:
+1. Get a compatible Mobile Wallet to use with your Traction tenant. There are a number to choose from.  We suggest that you use one of these:
     1. [BC Wallet](https://digital.gov.bc.ca/design/digital-trust/digital-credentials/bc-wallet/) from the [Government of British Columbia](https://digital.gov.bc.ca/design/digital-trust/)
     2. [Orbit Wallet](https://northernblock.io/orbit-edge-wallet/) from [Northern Block](https://northernblock.io/)
-2. Click this [Traction Sandbox] link to go to the Sandbox login page to create your own Traction Tenant Aries agent. Once there, do the following:
+2. Click this [Traction Sandbox] link to go to the Sandbox login page to create your own Traction Tenant agent. Once there, do the following:
     1. Click "Create Request!", fill in at least the required form fields, and click "Submit".
     2. Your new Traction Tenant's Wallet ID and Wallet Key will be displayed. **SAVE THOSE IMMEDIATELY SO THAT YOU HAVE THEM TO ACCESS YOUR TENANT**. You only get to see/save them once!
         1. You will need those each time you open your Traction Tenant agent. Putting them into a Password Manager is a great idea!
@@ -226,7 +226,7 @@ environments. Contributions back to the project are always welcome!
 
 ### What’s Next: The ACA-Py OpenAPI
 
-Are you going to build an app that uses Traction or an instance of [ACA-Py](https://aca-py.org/)? If so, your next step is to try out the ACA-Py OpenAPI (aka Swagger)—by hand at first, and then from your application. This is a VERY high level overview, assuming a developer is following this, and knows a bunch about Aries protocols, using HTTP APIs, and using OpenAPI interfaces.
+Are you going to build an app that uses Traction or an instance of [ACA-Py](https://aca-py.org/)? If so, your next step is to try out the ACA-Py OpenAPI (aka Swagger)—by hand at first, and then from your application. This is a VERY high level overview, assuming a developer is following this, and knows a bunch about DIDComm protocols, using HTTP APIs, and using OpenAPI interfaces.
 
 To access and use your Tenant's OpenAPI (aka Swagger) interface:
 
@@ -245,7 +245,7 @@ We’re still working on a good demo for the OpenAPI from Traction, but [this on
 from
 ACA-Py](https://aca-py.org/main/demo/OpenAPIDemo/#using-the-openapiswagger-user-interface)
 is a good outline of the process. It doesn't use your Traction Tenant, but you
-should get the idea about the sequence of calls to make to accomplish Aries-type
+should get the idea about the sequence of calls to make to accomplish DIDComm-type
 activities. For example, see if you can carry out the steps to do the [Lab
 4](#lab-4-requesting-and-sending-presentations) with your mobile agent by
 invoking the right sequence of OpenAPI calls.
@@ -262,4 +262,4 @@ yourself, with your Sandbox tenant. Once you review the code, you should have an
 excellent idea of how you can add these same capabilities to your line of
 business application.
 
-[Traction Issuance Demo]: https://github.com/openwallet-foundation/acapy-controllers/tree/main/TractionIssuanceDemo
+[Traction Issuance Demo]: https://github.com/digital-credential-frameworks/acapy-controllers/tree/main/TractionIssuanceDemo
