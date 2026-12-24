@@ -6,10 +6,11 @@ import json
 import logging
 import os
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from functools import reduce
 from itertools import chain
 from os import environ
-from typing import Optional, Type
+from typing import Any, Coroutine, Optional, Type
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -32,6 +33,22 @@ CAT_UPGRADE = "upgrade"
 ENDORSER_AUTHOR = "author"
 ENDORSER_ENDORSER = "endorser"
 ENDORSER_NONE = "none"
+
+
+def _run_coroutine_blocking(coro: Coroutine[Any, Any, Any], timeout: float = 30.0) -> Any:
+    """Run a coroutine to completion from synchronous code.
+
+    Argument parsing is synchronous, so it may be called either outside an
+    event loop or while one is already running (e.g. ``aca-py start``). When a
+    loop is already running on this thread, execute the coroutine on its own
+    loop in a short-lived worker thread.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        return executor.submit(asyncio.run, coro).result(timeout=timeout)
 
 
 def fetch_remote_config(url: str, timeout: int = 30) -> str:
@@ -1569,7 +1586,7 @@ class ProtocolGroup(ArgumentGroup):
             # make sure we can trace to the configured target
             # (target can be set even if tracing is off)
             try:
-                asyncio.run(
+                _run_coroutine_blocking(
                     trace_event(
                         settings,
                         None,
