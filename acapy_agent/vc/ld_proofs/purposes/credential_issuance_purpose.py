@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, List
 from pyld import jsonld
 from pyld.jsonld import JsonLdProcessor
 
+from ....resolver.did_resolver import did_url_without_version_options
 from ..constants import CREDENTIALS_ISSUER_URL
 from ..document_loader import DocumentLoaderMethod
 from ..error import LinkedDataProofException
@@ -62,7 +63,12 @@ class CredentialIssuancePurpose(AssertionProofPurpose):
             controller_id = result.controller.get("id")
             issuer_id = issuer[0].get("@id")
 
-            if controller_id != issuer_id:
+            # Version selectors identify a historical document. They are not part of
+            # the issuer or controller identity, so a plain issuer still matches a
+            # controller rewritten with the version query used to load that key.
+            if did_url_without_version_options(
+                controller_id
+            ) != did_url_without_version_options(issuer_id):
                 raise LinkedDataProofException(
                     "Credential issuer must match the verification method controller."
                 )

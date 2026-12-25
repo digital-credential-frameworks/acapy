@@ -11,7 +11,11 @@ from pyld.documentloader import requests
 
 from ...cache.base import BaseCache
 from ...core.profile import Profile
-from ...resolver.did_resolver import DIDResolver
+from ...resolver.did_resolver import (
+    DIDResolver,
+    reject_empty_version_options,
+    resolution_options_from_query,
+)
 from .document_downloader import StaticCacheJsonLdDownloader
 from .error import LinkedDataProofException
 
@@ -41,13 +45,12 @@ class DocumentLoader:
     async def _load_did_document(self, did: str, options: dict):
         # Resolver expects a plain DID plus optional version resolution options from
         # the DID URL query (versionId / versionTime / versionNumber).
-        from ...resolver.did_resolver import resolution_options_from_query
-
         resolution_options = None
         document_url = did
         version_query = ""
         plain_did = did
         if DIDUrl.is_valid(did):
+            reject_empty_version_options(did)
             parsed = DIDUrl.parse(did)
             plain_did = parsed.did
             document_url = parsed.did

@@ -48,6 +48,8 @@ class ExampleMessageHandler:
     # ...
 ```
 
+A DID URL may also carry `versionId`, `versionTime`, or `versionNumber`. `dereference()` then resolves that historical document and looks up the fragment in it, including a key that a later rotation removed. Dereferencing does not decide whether a rotated key is still acceptable. The application that verifies a credential or proof chooses that policy. A signature made with a key that was later compromised, or that is no longer safe against a future break of the signature scheme, can still verify against the historical document when the DID URL names that version.
+
 ## Method Resolver Selection
 
 On `DIDResolver.resolve` or `DIDResolver.dereference`, the resolver interface will select the most appropriate method resolver to handle the given DID. In this selection process, method resolvers are distinguished from each other by:

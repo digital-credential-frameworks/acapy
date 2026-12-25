@@ -9,6 +9,7 @@ import logging
 from datetime import datetime, timezone
 from itertools import chain
 from typing import Any, List, Mapping, Optional, Sequence, Text, Tuple, Union
+from urllib.parse import parse_qs, urlencode
 
 import pydid
 from pydid import DID, DIDError, DIDUrl, Resource, VerificationMethod
@@ -37,7 +38,15 @@ def resolution_options_from_query(
     """Extract supported version options from a DID URL query mapping."""
     if not query:
         return {}
-    return {key: query[key] for key in VERSION_RESOLUTION_OPTION_KEYS if key in query}
+    options = {}
+    for key in VERSION_RESOLUTION_OPTION_KEYS:
+        if key not in query:
+            continue
+        value = query[key]
+        if value is None or str(value).strip() == "":
+            raise ResolverError(f"DID URL version option {key} must not be empty")
+        options[key] = value
+    return options
 
 
 def query_without_version_options(query: Optional[Mapping[str, Any]]) -> str:
@@ -51,9 +60,38 @@ def query_without_version_options(query: Optional[Mapping[str, Any]]) -> str:
     ]
     if not kept:
         return ""
-    from urllib.parse import urlencode
-
     return "?" + urlencode(kept, doseq=True)
+
+
+def reject_empty_version_options(did_url: str) -> None:
+    """Reject version selectors that are present but empty.
+
+    DID URL parsers can drop a blank query value, which would otherwise look
+    like a request for the latest document and fail later with a vague error.
+    """
+    if "?" not in did_url:
+        return
+    raw_query = did_url.split("?", 1)[1].split("#", 1)[0]
+    for key, values in parse_qs(raw_query, keep_blank_values=True).items():
+        if key in VERSION_RESOLUTION_OPTION_KEYS and (
+            not values or str(values[-1]).strip() == ""
+        ):
+            raise ResolverError(f"DID URL version option {key} must not be empty")
+
+
+def did_url_without_version_options(value: Optional[str]) -> Optional[str]:
+    """Drop version selectors from a DID or DID URL, leaving the rest unchanged."""
+    if not value or not str(value).startswith("did:") or "?" not in value:
+        return value
+    try:
+        parsed = DIDUrl.parse(value)
+    except DIDError:
+        return value
+    query = query_without_version_options(parsed.query)
+    path = parsed.path or ""
+    fragment = f"#{parsed.fragment}" if parsed.fragment else ""
+    did = parsed.did or value.split("?", 1)[0]
+    return f"{did}{path}{query}{fragment}"
 
 
 class DIDResolver:
@@ -216,6 +254,8 @@ class DIDResolver:
                 "Failed to parse DID URL from {}".format(did_url)
             ) from err
 
+        reject_empty_version_options(did_url)
+
         if document and parsed.did and parsed.did != document.id:
             document = None
 
@@ -230,6 +270,10 @@ class DIDResolver:
                 resolution_options=resolution_options or None,
             )
             document = pydid.deserialize_document(doc_dict)
+
+        # A versioned DID URL with no fragment names the historical document itself.
+        if resolution_options and parsed.did and not parsed.fragment and not parsed.path:
+            return document
 
         # Version query params select the document; they are not part of verification
         # method ids inside that document. Keep any other query parameters.

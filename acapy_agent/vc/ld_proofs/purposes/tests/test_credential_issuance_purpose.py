@@ -73,6 +73,25 @@ class TestCredentialIssuancePurpose(IsolatedAsyncioTestCase):
             assert not result.valid
             assert "issuer is required" in str(result.error)
 
+    async def test_validate_versioned_controller_matches_plain_issuer(self):
+        proof_purpose = CredentialIssuancePurpose()
+        issuer = TEST_VC_DOCUMENT_SIGNED_ED25519["issuer"]
+
+        with mock.patch.object(AssertionProofPurpose, "validate") as validate_mock:
+            validate_mock.return_value = PurposeResult(
+                valid=True, controller={"id": f"{issuer}?versionId=1-abc"}
+            )
+            document = TEST_VC_DOCUMENT_SIGNED_ED25519.copy()
+            proof = document.pop("proof")
+            result = proof_purpose.validate(
+                proof=proof,
+                document=document,
+                suite=mock.MagicMock(),
+                verification_method={"controller": "controller"},
+                document_loader=custom_document_loader,
+            )
+            assert result.valid
+
     async def test_validate_x_no_match_issuer(self):
         proof_purpose = CredentialIssuancePurpose()
 

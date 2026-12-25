@@ -211,6 +211,32 @@ async def test_dereference_version_query_reresolves_supplied_document(profile):
 
 
 @pytest.mark.asyncio
+async def test_dereference_versioned_url_without_fragment_returns_document(profile):
+    """A versioned DID URL with no fragment returns the historical document."""
+    mock = MockResolver(
+        ["example"],
+        DIDDocument.deserialize(DOC),
+        supports_resolution_options=True,
+    )
+    resolver = DIDResolver([mock])
+    document = await resolver.dereference(profile, "did:example:1234abcd?versionId=1-abc")
+    assert mock.last_resolution_options == {"versionId": "1-abc"}
+    assert document.id == "did:example:1234abcd"
+
+
+@pytest.mark.asyncio
+async def test_dereference_empty_version_query_raises(profile):
+    mock = MockResolver(
+        ["example"],
+        DIDDocument.deserialize(DOC),
+        supports_resolution_options=True,
+    )
+    resolver = DIDResolver([mock])
+    with pytest.raises(ResolverError, match="versionId must not be empty"):
+        await resolver.dereference(profile, "did:example:1234abcd?versionId=#4")
+
+
+@pytest.mark.asyncio
 async def test_dereference_version_query_unsupported_raises(profile):
     mock = MockResolver(["example"], DIDDocument.deserialize(DOC))
     resolver = DIDResolver([mock])
