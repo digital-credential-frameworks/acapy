@@ -6,7 +6,7 @@ import logging
 import time
 from typing import Optional
 
-import requests
+import aiohttp
 from marshmallow import fields
 
 from ..messaging.agent_message import AgentMessage
@@ -22,6 +22,12 @@ from ..transport.outbound.message import OutboundMessage
 
 LOGGER = logging.getLogger(__name__)
 DT_FMT = "%Y-%m-%d %H:%M:%S.%f%z"
+TRACE_HTTP_TIMEOUT = aiohttp.ClientTimeout(
+    total=10,
+    connect=5,
+    sock_connect=5,
+    sock_read=5,
+)
 
 
 class AdminAPIMessageTracingSchema(OpenAPISchema):
@@ -108,7 +114,7 @@ def decode_inbound_message(message):
     return message
 
 
-def trace_event(
+async def trace_event(
     context,
     message,
     handler: Optional[str] = None,
@@ -239,12 +245,16 @@ def trace_event(
                 LOGGER.info(" %s %s", context["trace.tag"], event_str)
             else:
                 # should be an http endpoint
-                _ = requests.post(
-                    context["trace.target"]
-                    + (context["trace.tag"] if context["trace.tag"] else ""),
-                    data=event_str,
-                    headers={"Content-Type": "application/json"},
-                )
+                async with aiohttp.ClientSession(
+                    timeout=TRACE_HTTP_TIMEOUT,
+                    trust_env=True,
+                ) as session:
+                    await session.post(
+                        context["trace.target"]
+                        + (context["trace.tag"] if context["trace.tag"] else ""),
+                        data=event_str,
+                        headers={"Content-Type": "application/json"},
+                    )
         except Exception as e:
             if raise_errors:
                 raise

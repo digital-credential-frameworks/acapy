@@ -1,14 +1,61 @@
+import asyncio
+import hashlib
 from copy import deepcopy
+from http import HTTPStatus
 from pathlib import Path
 from shutil import rmtree
 from unittest import IsolatedAsyncioTestCase, mock
 
+import aiohttp
 import base58
 
 from ....indy.util import indy_client_dir
 from ...error import RevocationError
 from .. import revocation_registry as test_module
 from ..revocation_registry import RevocationRegistry
+
+
+class _MockResponse:
+    def __init__(self, status, chunks):
+        self.status = status
+        self.content = _MockContent(chunks)
+
+
+class _MockContent:
+    def __init__(self, chunks):
+        self._chunks = chunks
+
+    def iter_chunked(self, chunk_size):
+        async def _iter():
+            for chunk in self._chunks:
+                yield chunk
+
+        return _iter()
+
+
+def _mock_aiohttp_session(
+    chunks=None, response_status=HTTPStatus.OK, get_side_effect=None
+):
+    chunks = chunks or [b"abcd1234", b""]
+
+    mock_response = _MockResponse(response_status, chunks)
+
+    mock_get = mock.AsyncMock()
+    mock_get.__aenter__ = mock.AsyncMock(return_value=mock_response)
+    mock_get.__aexit__ = mock.AsyncMock(return_value=False)
+
+    mock_session_instance = mock.AsyncMock()
+    mock_session_instance.get = mock.Mock(
+        side_effect=get_side_effect,
+        return_value=mock_get,
+    )
+    mock_session_instance.__aenter__ = mock.AsyncMock(return_value=mock_session_instance)
+    mock_session_instance.__aexit__ = mock.AsyncMock(return_value=False)
+
+    mock_session_class = mock.Mock(return_value=mock_session_instance)
+
+    return mock.patch.object(test_module.aiohttp, "ClientSession", mock_session_class)
+
 
 TEST_DID = "FkjWznKwA4N1JEp2iPiKPG"
 CRED_DEF_ID = f"{TEST_DID}:3:CL:12:tag1"
@@ -97,28 +144,26 @@ class TestRevocationRegistry(IsolatedAsyncioTestCase):
         rr_def_public["value"]["tailsLocation"] = "http://sample.ca:8088/path"
         rev_reg = RevocationRegistry.from_definition(rr_def_public, public_def=True)
 
-        more_magic = mock.MagicMock()
-        with mock.patch.object(test_module, "Session", autospec=True) as mock_session:
-            mock_session.return_value.__enter__ = mock.MagicMock(return_value=more_magic)
-            more_magic.get = mock.MagicMock(
-                side_effect=test_module.RequestException("Not this time")
-            )
-
+        with _mock_aiohttp_session(
+            get_side_effect=aiohttp.ClientError("Not this time")
+        ) as mock_session_cls:
             with self.assertRaises(RevocationError) as x_retrieve:
                 await rev_reg.retrieve_tails()
                 assert x_retrieve.message.contains("Error retrieving tails file")
 
+            mock_session_cls.assert_called_once_with(
+                timeout=test_module.TAILS_DOWNLOAD_TIMEOUT,
+                trust_env=True,
+            )
             rmtree(TAILS_DIR, ignore_errors=True)
 
-        more_magic = mock.MagicMock()
-        with mock.patch.object(test_module, "Session", autospec=True) as mock_session:
-            mock_session.return_value.__enter__ = mock.MagicMock(return_value=more_magic)
-            more_magic.get = mock.MagicMock(
-                return_value=mock.MagicMock(
-                    iter_content=mock.MagicMock(side_effect=[(b"abcd1234",), (b"",)])
-                )
-            )
+        with _mock_aiohttp_session(get_side_effect=asyncio.TimeoutError("Timed out")):
+            with self.assertRaises(RevocationError):
+                await rev_reg.retrieve_tails()
+            assert not Path(TAILS_LOCAL).exists()
+            rmtree(TAILS_DIR, ignore_errors=True)
 
+        with _mock_aiohttp_session(chunks=[b"abcd1234", b""]):
             with self.assertRaises(RevocationError) as x_retrieve:
                 await rev_reg.retrieve_tails()
                 assert x_retrieve.message.contains(
@@ -127,18 +172,11 @@ class TestRevocationRegistry(IsolatedAsyncioTestCase):
 
             rmtree(TAILS_DIR, ignore_errors=True)
 
-        more_magic = mock.MagicMock()
         with (
-            mock.patch.object(test_module, "Session", autospec=True) as mock_session,
+            _mock_aiohttp_session(chunks=[b"abcd1234", b""]),
             mock.patch.object(base58, "b58encode", mock.MagicMock()) as mock_b58enc,
             mock.patch.object(Path, "is_file", autospec=True) as mock_is_file,
         ):
-            mock_session.return_value.__enter__ = mock.MagicMock(return_value=more_magic)
-            more_magic.get = mock.MagicMock(
-                return_value=mock.MagicMock(
-                    iter_content=mock.MagicMock(side_effect=[(b"abcd1234",), (b"",)])
-                )
-            )
             mock_is_file.return_value = False
 
             mock_b58enc.return_value = mock.MagicMock(
@@ -147,3 +185,69 @@ class TestRevocationRegistry(IsolatedAsyncioTestCase):
             await rev_reg.get_or_fetch_local_tails_path()
 
             rmtree(TAILS_DIR, ignore_errors=True)
+
+    async def test_concurrent_get_or_fetch_never_reads_partial_tails(self):
+        chunk1 = b"a" * 165536
+        chunk2 = b"b" * (400000 - len(chunk1))
+        expected_bytes = chunk1 + chunk2
+        expected_hash = base58.b58encode(hashlib.sha256(expected_bytes).digest()).decode(
+            "utf-8"
+        )
+        rr_def_public = deepcopy(REV_REG_DEF)
+        rr_def_public["value"]["tailsLocation"] = "http://sample.ca:8088/path"
+        rr_def_public["value"]["tailsHash"] = expected_hash
+        rev_reg = RevocationRegistry.from_definition(rr_def_public, public_def=True)
+
+        first_chunk_written = asyncio.Event()
+        release_second_chunk = asyncio.Event()
+        first_call = True
+
+        class _GatedContent:
+            def __init__(self, gate: bool):
+                self._gate = gate
+
+            def iter_chunked(self, _chunk_size):
+                async def _iter():
+                    yield chunk1
+                    if self._gate:
+                        first_chunk_written.set()
+                        await release_second_chunk.wait()
+                    yield chunk2
+
+                return _iter()
+
+        def _make_get(*_args, **_kwargs):
+            nonlocal first_call
+            gated = first_call
+            first_call = False
+            resp = mock.MagicMock(status=HTTPStatus.OK, content=_GatedContent(gated))
+            cm = mock.AsyncMock()
+            cm.__aenter__.return_value = resp
+            cm.__aexit__.return_value = False
+            return cm
+
+        mock_session = mock.AsyncMock()
+        mock_session.get = mock.Mock(side_effect=_make_get)
+        mock_session.__aenter__.return_value = mock_session
+        mock_session.__aexit__.return_value = False
+
+        with mock.patch.object(
+            test_module.aiohttp,
+            "ClientSession",
+            mock.Mock(return_value=mock_session),
+        ):
+            target_path = Path(rev_reg.get_receiving_tails_local_path())
+            task1 = asyncio.create_task(rev_reg.get_or_fetch_local_tails_path())
+            await first_chunk_written.wait()
+            await asyncio.sleep(0)
+            assert not target_path.exists()
+
+            task2 = asyncio.create_task(rev_reg.get_or_fetch_local_tails_path())
+            path2 = await task2
+            assert Path(path2).read_bytes() == expected_bytes
+
+            release_second_chunk.set()
+            path1 = await task1
+            assert path1 == path2
+            assert Path(path1).read_bytes() == expected_bytes
+            assert list(target_path.parent.iterdir()) == [target_path]

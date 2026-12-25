@@ -1,7 +1,13 @@
+import asyncio
+import hashlib
 import http
 import os
+import tempfile
+from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 
+import aiohttp
+import base58
 import pytest
 from anoncreds import (
     AnoncredsError,
@@ -14,7 +20,6 @@ from anoncreds import (
     Schema,
 )
 from aries_askar import AskarError, AskarErrorCode
-from requests import RequestException, Session
 
 from ....askar.profile_anon import AskarAnonCredsProfileSession
 from ....core.event_bus import Event, EventBus, MockEventBus
@@ -130,6 +135,40 @@ class MockRevListEntry:
             "timestamp": 1669640864487,
         }
     }
+
+
+class _MockResponse:
+    def __init__(self, status):
+        self.status = status
+        self.content = _MockContent()
+
+
+class _MockContent:
+    def iter_chunked(self, chunk_size):
+        async def _iter():
+            yield b"tails-hash"
+
+        return _iter()
+
+
+def _mock_aiohttp_session(get_side_effect=None, response_status=http.HTTPStatus.OK):
+    mock_response = _MockResponse(response_status)
+
+    mock_get = mock.AsyncMock()
+    mock_get.__aenter__ = mock.AsyncMock(return_value=mock_response)
+    mock_get.__aexit__ = mock.AsyncMock(return_value=False)
+
+    mock_session_instance = mock.AsyncMock()
+    mock_session_instance.get = mock.Mock(
+        side_effect=get_side_effect,
+        return_value=mock_get,
+    )
+    mock_session_instance.__aenter__ = mock.AsyncMock(return_value=mock_session_instance)
+    mock_session_instance.__aexit__ = mock.AsyncMock(return_value=False)
+
+    mock_session_class = mock.Mock(return_value=mock_session_instance)
+
+    return mock.patch.object(test_module.aiohttp, "ClientSession", mock_session_class)
 
 
 @pytest.mark.anoncreds
@@ -722,54 +761,145 @@ class TestAnonCredsRevocation(IsolatedAsyncioTestCase):
         with self.assertRaises(test_module.AnonCredsRevocationError):
             await self.revocation.get_revocation_lists_with_pending_revocations()
 
-    @mock.patch.object(Session, "get")
-    @mock.patch.object(os, "remove")
-    async def test_retrieve_tails(self, mock_remove, mock_get):
-        class MockResponse:
-            def __init__(self, status=http.HTTPStatus.OK):
-                self.status_code = status
-
-            def iter_content(self, chunk_size: int = 1):
-                yield b"tails-hash"
-
-        mock_get.side_effect = [
-            MockResponse(),
-            MockResponse(),
-            RequestException(request=mock.AsyncMock(), response=mock.AsyncMock()),
-            MockResponse(status=http.HTTPStatus.BAD_REQUEST),
-        ]
-
-        result = await self.revocation.retrieve_tails(rev_reg_def)
+    @mock.patch.object(os, "remove", wraps=os.remove)
+    async def test_retrieve_tails(self, mock_remove):
+        with _mock_aiohttp_session() as mock_session_cls:
+            result = await self.revocation.retrieve_tails(rev_reg_def)
 
         assert isinstance(result, str)
-        assert mock_get.call_count == 1
+        mock_session_cls.assert_called_once_with(
+            timeout=test_module.TAILS_DOWNLOAD_TIMEOUT,
+            trust_env=True,
+        )
+        assert test_module.TAILS_DOWNLOAD_TIMEOUT.total == 600
+        assert test_module.TAILS_DOWNLOAD_TIMEOUT.connect == 30
+        assert test_module.TAILS_DOWNLOAD_TIMEOUT.sock_connect == 10
+        assert test_module.TAILS_DOWNLOAD_TIMEOUT.sock_read == 30
 
         # tails hash does not match
-        with self.assertRaises(test_module.AnonCredsRevocationError):
-            await self.revocation.retrieve_tails(
-                RevRegDef(
-                    tag="tag",
-                    cred_def_id="CsQY9MGeD3CQP4EyuVFo5m:3:CL:14951:MYCO_Biomarker",
-                    value=RevRegDefValue(
-                        max_cred_num=100,
-                        public_keys={
-                            "accum_key": {"z": "1 0BB...386"},
-                        },
-                        tails_hash="not-correct-hash",
-                        tails_location="http://tails-server.com",
-                    ),
-                    issuer_id="CsQY9MGeD3CQP4EyuVFo5m",
-                    type="CL_ACCUM",
+        with _mock_aiohttp_session():
+            with self.assertRaises(test_module.AnonCredsRevocationError):
+                await self.revocation.retrieve_tails(
+                    RevRegDef(
+                        tag="tag",
+                        cred_def_id="CsQY9MGeD3CQP4EyuVFo5m:3:CL:14951:MYCO_Biomarker",
+                        value=RevRegDefValue(
+                            max_cred_num=100,
+                            public_keys={
+                                "accum_key": {"z": "1 0BB...386"},
+                            },
+                            tails_hash="not-correct-hash",
+                            tails_location="http://tails-server.com",
+                        ),
+                        issuer_id="CsQY9MGeD3CQP4EyuVFo5m",
+                        type="CL_ACCUM",
+                    )
                 )
-            )
         assert mock_remove.call_count == 1
 
         # http request fails
-        with self.assertRaises(test_module.AnonCredsRevocationError):
-            await self.revocation.retrieve_tails(rev_reg_def)
+        with _mock_aiohttp_session(get_side_effect=aiohttp.ClientError("network error")):
+            with self.assertRaises(test_module.AnonCredsRevocationError):
+                await self.revocation.retrieve_tails(rev_reg_def)
+
+        # timeout fails cleanly and removes temp file
+        with (
+            tempfile.TemporaryDirectory() as tmp_dir,
+            mock.patch.object(test_module, "indy_client_dir", return_value=tmp_dir),
+            _mock_aiohttp_session(
+                get_side_effect=asyncio.TimeoutError("download timed out")
+            ),
+        ):
+            with self.assertRaises(test_module.AnonCredsRevocationError):
+                await self.revocation.retrieve_tails(rev_reg_def)
+            assert list(Path(tmp_dir).iterdir()) == []
 
         # doesn't crash on non 200 response
-        await self.revocation.retrieve_tails(rev_reg_def)
+        with _mock_aiohttp_session(response_status=http.HTTPStatus.BAD_REQUEST):
+            await self.revocation.retrieve_tails(rev_reg_def)
+
+    async def test_get_or_fetch_local_tails_path_concurrent_no_partial_file(self):
+        chunk1 = b"a" * 165536
+        chunk2 = b"b" * (400000 - len(chunk1))
+        expected_bytes = chunk1 + chunk2
+        expected_hash = base58.b58encode(hashlib.sha256(expected_bytes).digest()).decode(
+            "utf-8"
+        )
+        concurrent_def = RevRegDef(
+            tag="tag",
+            cred_def_id="CsQY9MGeD3CQP4EyuVFo5m:3:CL:14951:MYCO_Biomarker",
+            value=RevRegDefValue(
+                max_cred_num=100,
+                public_keys={"accum_key": {"z": "1 0BB...386"}},
+                tails_hash=expected_hash,
+                tails_location="http://tails-server.com",
+            ),
+            issuer_id="CsQY9MGeD3CQP4EyuVFo5m",
+            type="CL_ACCUM",
+        )
+
+        first_chunk_written = asyncio.Event()
+        release_second_chunk = asyncio.Event()
+        first_call = True
+
+        class _GatedContent:
+            def __init__(self, gate: bool):
+                self._gate = gate
+
+            def iter_chunked(self, _chunk_size):
+                async def _iter():
+                    yield chunk1
+                    if self._gate:
+                        first_chunk_written.set()
+                        await release_second_chunk.wait()
+                    yield chunk2
+
+                return _iter()
+
+        def _make_get(*_args, **_kwargs):
+            nonlocal first_call
+            gated = first_call
+            first_call = False
+            resp = mock.MagicMock(status=http.HTTPStatus.OK, content=_GatedContent(gated))
+            cm = mock.AsyncMock()
+            cm.__aenter__.return_value = resp
+            cm.__aexit__.return_value = False
+            return cm
+
+        mock_session = mock.AsyncMock()
+        mock_session.get = mock.Mock(side_effect=_make_get)
+        mock_session.__aenter__.return_value = mock_session
+        mock_session.__aexit__.return_value = False
+
+        with (
+            tempfile.TemporaryDirectory() as tmp_dir,
+            mock.patch.object(test_module, "indy_client_dir", return_value=tmp_dir),
+            mock.patch.object(
+                test_module.aiohttp,
+                "ClientSession",
+                mock.Mock(return_value=mock_session),
+            ),
+        ):
+            target_path = Path(self.revocation.get_local_tails_path(concurrent_def))
+            task1 = asyncio.create_task(
+                self.revocation.get_or_fetch_local_tails_path(concurrent_def)
+            )
+            await first_chunk_written.wait()
+            # Yield once more so chunk1 has been written to the temp file.
+            await asyncio.sleep(0)
+            assert not target_path.exists()
+
+            task2 = asyncio.create_task(
+                self.revocation.get_or_fetch_local_tails_path(concurrent_def)
+            )
+            path2 = await task2
+            assert Path(path2).read_bytes() == expected_bytes
+
+            release_second_chunk.set()
+            path1 = await task1
+            assert path1 == path2
+            assert Path(path1).read_bytes() == expected_bytes
+            assert list(Path(tmp_dir).iterdir()) == [target_path]
 
     def test_generate_public_tails_uri(self):
         self.revocation.generate_public_tails_uri(rev_reg_def)
