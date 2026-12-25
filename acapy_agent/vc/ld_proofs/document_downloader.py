@@ -18,6 +18,15 @@ from ...version import __version__
 
 logger = logging.getLogger(__name__)
 
+# Bound total, connect, and inter-chunk read time to prevent stalled sockets
+# and slow-drip (Slowloris) responses when dereferencing remote contexts.
+DOCUMENT_DOWNLOAD_TIMEOUT = aiohttp.ClientTimeout(
+    total=30,
+    connect=10,
+    sock_connect=10,
+    sock_read=10,
+)
+
 
 def _load_jsonld_file(
     original_url, filename: str, resource_path: str = f"{__package__}.resources"
@@ -82,7 +91,10 @@ class StaticCacheJsonLdDownloader:
         return await self._live_load(url, options)
 
     async def _live_load(self, url: str, options: Optional[Dict] = None):
-        async with aiohttp.ClientSession() as session:
+        async with aiohttp.ClientSession(
+            timeout=DOCUMENT_DOWNLOAD_TIMEOUT,
+            trust_env=True,
+        ) as session:
             doc, link_header = await self.documents_downloader.download(
                 url, options, session
             )
@@ -137,24 +149,34 @@ class AsyncJsonLdDocumentDownloader:
             headers["User-Agent"] = f"AriesCloudAgent/{__version__}"
 
             async with session.get(url, headers=headers) as response:
-                content_type = response.headers.get("content-type")
-                if not content_type:
-                    content_type = "application/octet-stream"
+                raw_content_type = response.headers.get("content-type")
+                content_type = raw_content_type or "application/octet-stream"
+                try:
+                    document = await response.json()
+                except aiohttp.ContentTypeError:
+                    logger.warning(
+                        "JSON-LD document at %s was served with non-JSON "
+                        "Content-Type %r; attempting JSON decoding anyway",
+                        response.url,
+                        raw_content_type,
+                    )
+                    document = await response.json(content_type=None)
                 doc = {
                     "contentType": content_type,
                     "contextUrl": None,
                     "documentUrl": str(response.url),
-                    "document": await response.json(),
+                    "document": document,
                 }
 
                 return doc, response.headers.get("link")
+        except JsonLdError:
+            raise
         except Exception as cause:
             raise JsonLdError(
                 "Could not retrieve a JSON-LD document from the URL.",
                 "jsonld.LoadDocumentError",
                 code="loading document failed",
-                cause=cause,
-            )
+            ) from cause
 
 
 class JsonLdDocumentParser:
@@ -192,12 +214,11 @@ class JsonLdDocumentParser:
                         doc["url"], linked_alternate["target"]
                     )
             return doc
-        except JsonLdError as e:
-            raise e
+        except JsonLdError:
+            raise
         except Exception as cause:
             raise JsonLdError(
                 "Could not retrieve a JSON-LD document from the URL.",
                 "jsonld.LoadDocumentError",
                 code="loading document failed",
-                cause=cause,
-            )
+            ) from cause
