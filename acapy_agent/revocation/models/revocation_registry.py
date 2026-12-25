@@ -1,10 +1,13 @@
 """Classes for managing a revocation registry."""
 
+import asyncio
+import contextlib
 import hashlib
 import http
 import logging
 import os
 import re
+import tempfile
 from os.path import join
 from pathlib import Path
 from typing import Optional
@@ -16,6 +19,15 @@ from ...indy.util import indy_client_dir
 from ..error import RevocationError
 
 LOGGER = logging.getLogger(__name__)
+
+# Cap total download time while enforcing connect and inter-chunk read limits
+# so stalled connections or trickle-byte Slowloris peers cannot hang workers.
+TAILS_DOWNLOAD_TIMEOUT = aiohttp.ClientTimeout(
+    total=600,
+    connect=30,
+    sock_connect=10,
+    sock_read=30,
+)
 
 
 class RevocationRegistry:
@@ -165,36 +177,57 @@ class RevocationRegistry:
 
         tails_file_path = Path(self.get_receiving_tails_local_path())
         tails_file_dir = tails_file_path.parent
-        if not tails_file_dir.exists():
-            tails_file_dir.mkdir(parents=True)
+        tails_file_dir.mkdir(parents=True, exist_ok=True)
 
         buffer_size = 65536  # should be multiple of 32 bytes for sha256
         file_hasher = hashlib.sha256()
-        with open(tails_file_path, "wb", buffer_size) as tails_file:
-            async with aiohttp.ClientSession() as session:
+        fd, tmp_tails_path = tempfile.mkstemp(
+            dir=tails_file_dir,
+            prefix=f".{tails_file_path.name}.",
+            suffix=".tmp",
+        )
+        replaced = False
+        try:
+            with os.fdopen(fd, "wb", buffering=buffer_size) as tails_file:
+                fd = None
+                async with aiohttp.ClientSession(
+                    timeout=TAILS_DOWNLOAD_TIMEOUT,
+                    trust_env=True,
+                ) as session:
+                    try:
+                        async with session.get(self._tails_public_uri) as response:
+                            # Should this directly raise an Error?
+                            if response.status != http.HTTPStatus.OK:
+                                LOGGER.warning(
+                                    "Unexpected status code for tails file: %s",
+                                    response.status,
+                                )
+                            async for buf in response.content.iter_chunked(buffer_size):
+                                tails_file.write(buf)
+                                file_hasher.update(buf)
+                    except (aiohttp.ClientError, asyncio.TimeoutError) as rx:
+                        raise RevocationError(
+                            f"Error retrieving tails file: {rx}"
+                        ) from rx
+
+            download_tails_hash = base58.b58encode(file_hasher.digest()).decode("utf-8")
+            if download_tails_hash != self.tails_hash:
+                raise RevocationError(
+                    "The hash of the downloaded tails file does not match."
+                )
+
+            os.replace(tmp_tails_path, tails_file_path)
+            replaced = True
+        finally:
+            if fd is not None:
+                os.close(fd)
+            if not replaced:
                 try:
-                    async with session.get(self._tails_public_uri) as response:
-                        # Should this directly raise an Error?
-                        if response.status != http.HTTPStatus.OK:
-                            LOGGER.warning(
-                                "Unexpected status code for tails file: %s",
-                                response.status,
-                            )
-                        async for buf in response.content.iter_chunked(buffer_size):
-                            tails_file.write(buf)
-                            file_hasher.update(buf)
-                except aiohttp.ClientError as rx:
-                    raise RevocationError(f"Error retrieving tails file: {rx}")
-
-        download_tails_hash = base58.b58encode(file_hasher.digest()).decode("utf-8")
-        if download_tails_hash != self.tails_hash:
-            try:
-                os.remove(tails_file_path)
-                tails_file_dir.rmdir()
-            except OSError as err:
-                LOGGER.warning(f"Could not delete invalid tails file: {err}")
-
-            raise RevocationError("The hash of the downloaded tails file does not match.")
+                    os.remove(tmp_tails_path)
+                except OSError as err:
+                    LOGGER.warning(f"Could not delete invalid tails file: {err}")
+                with contextlib.suppress(OSError):
+                    tails_file_dir.rmdir()
 
         self.tails_local_path = str(tails_file_path)
         return self.tails_local_path

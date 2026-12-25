@@ -5,6 +5,7 @@ import hashlib
 import http
 import logging
 import os
+import tempfile
 import time
 from collections.abc import Mapping
 from pathlib import Path
@@ -75,6 +76,15 @@ from ..util import indy_client_dir
 from .auto_recovery import generate_request_id
 
 LOGGER = logging.getLogger(__name__)
+
+# Cap total download time while enforcing connect and inter-chunk read limits
+# so stalled connections or trickle-byte Slowloris peers cannot hang workers.
+TAILS_DOWNLOAD_TIMEOUT = aiohttp.ClientTimeout(
+    total=600,
+    connect=30,
+    sock_connect=10,
+    sock_read=30,
+)
 
 REVOCATION_REGISTRY_CREATION_TIMEOUT = float(
     os.getenv("REVOCATION_REGISTRY_CREATION_TIMEOUT", "60.0")
@@ -1276,7 +1286,6 @@ class AnonCredsRevocation:
 
     async def retrieve_tails(self, rev_reg_def: RevRegDef) -> str:
         """Retrieve tails file from server."""
-        # TODO: This method is not actually async, and should be
         LOGGER.info(
             "Downloading the tails file with hash: %s",
             rev_reg_def.value.tails_hash,
@@ -1284,39 +1293,57 @@ class AnonCredsRevocation:
 
         tails_file_path = Path(self.get_local_tails_path(rev_reg_def))
         tails_file_dir = tails_file_path.parent
-        if not tails_file_dir.exists():
-            tails_file_dir.mkdir(parents=True)
+        tails_file_dir.mkdir(parents=True, exist_ok=True)
 
         buffer_size = 65536  # should be multiple of 32 bytes for sha256
         file_hasher = hashlib.sha256()
-        with open(tails_file_path, "wb", buffer_size) as tails_file:
-            async with aiohttp.ClientSession() as session:
+        fd, tmp_tails_path = tempfile.mkstemp(
+            dir=tails_file_dir,
+            prefix=f".{tails_file_path.name}.",
+            suffix=".tmp",
+        )
+        replaced = False
+        try:
+            with os.fdopen(fd, "wb", buffering=buffer_size) as tails_file:
+                fd = None
+                async with aiohttp.ClientSession(
+                    timeout=TAILS_DOWNLOAD_TIMEOUT,
+                    trust_env=True,
+                ) as session:
+                    try:
+                        async with session.get(
+                            rev_reg_def.value.tails_location
+                        ) as response:
+                            # Should this directly raise an Error?
+                            if response.status != http.HTTPStatus.OK:
+                                LOGGER.warning(
+                                    "Unexpected status code for tails file: %s",
+                                    response.status,
+                                )
+                            async for buf in response.content.iter_chunked(buffer_size):
+                                tails_file.write(buf)
+                                file_hasher.update(buf)
+                    except (aiohttp.ClientError, asyncio.TimeoutError) as rx:
+                        raise AnonCredsRevocationError(
+                            f"Error retrieving tails file: {rx}"
+                        ) from rx
+
+            download_tails_hash = base58.b58encode(file_hasher.digest()).decode("utf-8")
+            if download_tails_hash != rev_reg_def.value.tails_hash:
+                raise AnonCredsRevocationError(
+                    "The hash of the downloaded tails file does not match."
+                )
+
+            os.replace(tmp_tails_path, tails_file_path)
+            replaced = True
+        finally:
+            if fd is not None:
+                os.close(fd)
+            if not replaced:
                 try:
-                    async with session.get(rev_reg_def.value.tails_location) as response:
-                        # Should this directly raise an Error?
-                        if response.status != http.HTTPStatus.OK:
-                            LOGGER.warning(
-                                "Unexpected status code for tails file: %s",
-                                response.status,
-                            )
-                        async for buf in response.content.iter_chunked(buffer_size):
-                            tails_file.write(buf)
-                            file_hasher.update(buf)
-                except aiohttp.ClientError as rx:
-                    raise AnonCredsRevocationError(
-                        f"Error retrieving tails file: {rx}"
-                    ) from rx
-
-        download_tails_hash = base58.b58encode(file_hasher.digest()).decode("utf-8")
-        if download_tails_hash != rev_reg_def.value.tails_hash:
-            try:
-                os.remove(tails_file_path)
-            except OSError as err:
-                LOGGER.warning(f"Could not delete invalid tails file: {err}")
-
-            raise AnonCredsRevocationError(
-                "The hash of the downloaded tails file does not match."
-            )
+                    os.remove(tmp_tails_path)
+                except OSError as err:
+                    LOGGER.warning(f"Could not delete invalid tails file: {err}")
 
         return str(tails_file_path)
 

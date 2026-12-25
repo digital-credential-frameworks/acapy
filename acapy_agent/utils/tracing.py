@@ -22,6 +22,12 @@ from ..transport.outbound.message import OutboundMessage
 
 LOGGER = logging.getLogger(__name__)
 DT_FMT = "%Y-%m-%d %H:%M:%S.%f%z"
+TRACE_HTTP_TIMEOUT = aiohttp.ClientTimeout(
+    total=10,
+    connect=5,
+    sock_connect=5,
+    sock_read=5,
+)
 
 
 class AdminAPIMessageTracingSchema(OpenAPISchema):
@@ -239,7 +245,10 @@ async def trace_event(
                 LOGGER.info(" %s %s", context["trace.tag"], event_str)
             else:
                 # should be an http endpoint
-                async with aiohttp.ClientSession() as session:
+                async with aiohttp.ClientSession(
+                    timeout=TRACE_HTTP_TIMEOUT,
+                    trust_env=True,
+                ) as session:
                     await session.post(
                         context["trace.target"]
                         + (context["trace.tag"] if context["trace.tag"] else ""),

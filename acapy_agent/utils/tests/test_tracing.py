@@ -1,5 +1,5 @@
 import json
-from unittest import IsolatedAsyncioTestCase
+from unittest import IsolatedAsyncioTestCase, mock
 
 import aiohttp
 
@@ -186,3 +186,36 @@ class TestTracing(IsolatedAsyncioTestCase):
         assert len(trace_reports) == 1
         trace_report = trace_reports[0]
         assert trace_report.thread_id == message._thread.thid
+
+    async def test_post_event_uses_timeout_and_trust_env(self):
+        message = Ping()
+        message._thread = {"thid": "dummy_thread_id_12345"}
+        context = {
+            "trace.enabled": True,
+            "trace.target": "http://fluentd:8080/",
+            "trace.tag": "acapy.trace",
+        }
+        mock_session = mock.AsyncMock()
+        mock_session.__aenter__.return_value = mock_session
+        mock_session.__aexit__.return_value = False
+        with mock.patch.object(
+            test_module.aiohttp,
+            "ClientSession",
+            mock.Mock(return_value=mock_session),
+        ) as mock_session_cls:
+            await test_module.trace_event(
+                context,
+                message,
+                handler="message_handler",
+                outcome="processed OK",
+            )
+
+        mock_session_cls.assert_called_once_with(
+            timeout=test_module.TRACE_HTTP_TIMEOUT,
+            trust_env=True,
+        )
+        assert test_module.TRACE_HTTP_TIMEOUT.total == 10
+        assert test_module.TRACE_HTTP_TIMEOUT.connect == 5
+        assert test_module.TRACE_HTTP_TIMEOUT.sock_connect == 5
+        assert test_module.TRACE_HTTP_TIMEOUT.sock_read == 5
+        mock_session.post.assert_awaited_once()

@@ -1,3 +1,5 @@
+import asyncio
+import hashlib
 from copy import deepcopy
 from http import HTTPStatus
 from pathlib import Path
@@ -142,11 +144,23 @@ class TestRevocationRegistry(IsolatedAsyncioTestCase):
         rr_def_public["value"]["tailsLocation"] = "http://sample.ca:8088/path"
         rev_reg = RevocationRegistry.from_definition(rr_def_public, public_def=True)
 
-        with _mock_aiohttp_session(get_side_effect=aiohttp.ClientError("Not this time")):
+        with _mock_aiohttp_session(
+            get_side_effect=aiohttp.ClientError("Not this time")
+        ) as mock_session_cls:
             with self.assertRaises(RevocationError) as x_retrieve:
                 await rev_reg.retrieve_tails()
                 assert x_retrieve.message.contains("Error retrieving tails file")
 
+            mock_session_cls.assert_called_once_with(
+                timeout=test_module.TAILS_DOWNLOAD_TIMEOUT,
+                trust_env=True,
+            )
+            rmtree(TAILS_DIR, ignore_errors=True)
+
+        with _mock_aiohttp_session(get_side_effect=asyncio.TimeoutError("Timed out")):
+            with self.assertRaises(RevocationError):
+                await rev_reg.retrieve_tails()
+            assert not Path(TAILS_LOCAL).exists()
             rmtree(TAILS_DIR, ignore_errors=True)
 
         with _mock_aiohttp_session(chunks=[b"abcd1234", b""]):
@@ -171,3 +185,69 @@ class TestRevocationRegistry(IsolatedAsyncioTestCase):
             await rev_reg.get_or_fetch_local_tails_path()
 
             rmtree(TAILS_DIR, ignore_errors=True)
+
+    async def test_concurrent_get_or_fetch_never_reads_partial_tails(self):
+        chunk1 = b"a" * 165536
+        chunk2 = b"b" * (400000 - len(chunk1))
+        expected_bytes = chunk1 + chunk2
+        expected_hash = base58.b58encode(hashlib.sha256(expected_bytes).digest()).decode(
+            "utf-8"
+        )
+        rr_def_public = deepcopy(REV_REG_DEF)
+        rr_def_public["value"]["tailsLocation"] = "http://sample.ca:8088/path"
+        rr_def_public["value"]["tailsHash"] = expected_hash
+        rev_reg = RevocationRegistry.from_definition(rr_def_public, public_def=True)
+
+        first_chunk_written = asyncio.Event()
+        release_second_chunk = asyncio.Event()
+        first_call = True
+
+        class _GatedContent:
+            def __init__(self, gate: bool):
+                self._gate = gate
+
+            def iter_chunked(self, _chunk_size):
+                async def _iter():
+                    yield chunk1
+                    if self._gate:
+                        first_chunk_written.set()
+                        await release_second_chunk.wait()
+                    yield chunk2
+
+                return _iter()
+
+        def _make_get(*_args, **_kwargs):
+            nonlocal first_call
+            gated = first_call
+            first_call = False
+            resp = mock.MagicMock(status=HTTPStatus.OK, content=_GatedContent(gated))
+            cm = mock.AsyncMock()
+            cm.__aenter__.return_value = resp
+            cm.__aexit__.return_value = False
+            return cm
+
+        mock_session = mock.AsyncMock()
+        mock_session.get = mock.Mock(side_effect=_make_get)
+        mock_session.__aenter__.return_value = mock_session
+        mock_session.__aexit__.return_value = False
+
+        with mock.patch.object(
+            test_module.aiohttp,
+            "ClientSession",
+            mock.Mock(return_value=mock_session),
+        ):
+            target_path = Path(rev_reg.get_receiving_tails_local_path())
+            task1 = asyncio.create_task(rev_reg.get_or_fetch_local_tails_path())
+            await first_chunk_written.wait()
+            await asyncio.sleep(0)
+            assert not target_path.exists()
+
+            task2 = asyncio.create_task(rev_reg.get_or_fetch_local_tails_path())
+            path2 = await task2
+            assert Path(path2).read_bytes() == expected_bytes
+
+            release_second_chunk.set()
+            path1 = await task1
+            assert path1 == path2
+            assert Path(path1).read_bytes() == expected_bytes
+            assert list(target_path.parent.iterdir()) == [target_path]

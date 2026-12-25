@@ -64,8 +64,15 @@ class OAuthTokenValidator:
     def _get_session(self) -> aiohttp.ClientSession:
         """Return the shared introspection HTTP session, creating it if needed."""
         if self._session is None or self._session.closed:
+            connect_timeout = min(5.0, float(self.http_timeout))
             self._session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=self.http_timeout)
+                timeout=aiohttp.ClientTimeout(
+                    total=self.http_timeout,
+                    connect=connect_timeout,
+                    sock_connect=connect_timeout,
+                    sock_read=self.http_timeout,
+                ),
+                trust_env=True,
             )
         return self._session
 
