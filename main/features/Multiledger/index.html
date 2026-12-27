@@ -3594,6 +3594,7 @@ intentionally point to the same ledger URL.</p>
 <li><code>lookup_did_in_configured_ledgers</code> function</li>
 <li>If the calling function (above) is in items 1-4, then check the <code>DID</code> in <code>cache</code> for a corresponding applicable <code>ledger_id</code>. If found, return the ledger info, else continue.</li>
 <li>Otherwise, launch parallel <code>_get_ledger_by_did</code> tasks for each of the configured ledgers.</li>
+<li>The overall lookup is bounded by the configurable <code>ledger.did_resolution_timeout</code> setting (seconds, default 30). Individual ledger requests continue to use their own shorter timeout.</li>
 <li>As these tasks get finished, construct <code>applicable_prod_ledgers</code> and <code>applicable_non_prod_ledgers</code> dictionaries, each with <code>self_certified</code> and <code>non_self_certified</code> inner dict which are sorted by the original order or index.</li>
 <li>Order/preference for selection: <code>self_certified</code> &gt; <code>production</code> &gt; <code>non_production</code><ul>
 <li>Checks <code>production</code> ledger where the <code>DID</code> is <code>self_certified</code></li>

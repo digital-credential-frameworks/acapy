@@ -556,6 +556,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#190" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.9.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UNRELEASED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#190-breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9.0 Breaking Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#180" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4903,6 +4942,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#190" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.9.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UNRELEASED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#190-breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9.0 Breaking Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#180" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6642,6 +6720,35 @@ an LF Decentralized Trust project. Images for later releases are published to
 remain at <code>ghcr.io/openwallet-foundation/acapy-agent</code>. Links in the entries for
 1.8.0 and earlier use the former GitHub organization and are redirected by GitHub.</p>
 </blockquote>
+<h2 id="190">1.9.0<a class="headerlink" href="#190" title="Permanent link">&para;</a></h2>
+<h3 id="unreleased">UNRELEASED<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h3>
+<p><code>nest-asyncio</code> has been removed. PyLD operations now execute on a dedicated
+worker thread pool via <code>acapy_agent.vc.ld_proofs.pyld_util.run_sync</code>, and PyLD
+is no longer limited to a single worker thread. Across the code base, HTTP
+requests are now performed asynchronously, except for the simple one-off CLI
+procedure to fetch a remote configuration. <code>requests</code> was removed as a
+dependency.</p>
+<h3 id="190-breaking-changes">1.9.0 Breaking Changes<a class="headerlink" href="#190-breaking-changes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Several previously synchronous helpers and overridable methods are now
+  <code>async</code> coroutines and must be awaited by callers and plugins (such as
+  <code>issue_credential</code> and <code>present_proof</code> in <code>acapy-plugins</code>):<ul>
+<li><code>acapy_agent.utils.tracing.trace_event</code></li>
+<li><code>acapy_agent.messaging.jsonld.create_verify_data.create_verify_data</code></li>
+<li><code>acapy_agent.protocols.present_proof.dif.pres_exch_handler.DIFPresExchHandler.create_vcrecord</code></li>
+<li><code>acapy_agent.vc.ld_proofs.check.get_properties_without_context</code> and <code>diff_dict_keys</code></li>
+<li><code>acapy_agent.vc.ld_proofs.document_loader.DocumentLoader._load_http_document</code></li>
+<li><code>acapy_agent.vc.ld_proofs.document_downloader.StaticCacheJsonLdDownloader.load</code> and <code>AsyncJsonLdDocumentDownloader.download</code></li>
+<li><code>acapy_agent.vc.ld_proofs.purposes.ProofPurpose.validate</code> (and subclasses)</li>
+<li><code>acapy_agent.vc.ld_proofs.suites.LinkedDataProof._get_verification_method</code> and <code>LinkedDataSignature._create_verify_data</code>, <code>_canonize_proof</code>, and <code>_canonize</code></li>
+</ul>
+</li>
+<li>Direct PyLD calls using ACA-Py's <code>DocumentLoader</code> must not be invoked on the
+  running event-loop thread. Wrap PyLD calls in
+  <code>await acapy_agent.vc.ld_proofs.pyld_util.run_sync(...)</code>.</li>
+<li><code>nest-asyncio</code> and <code>requests</code> are no longer installed as dependencies of
+  <code>acapy-agent</code>.</li>
+</ul>
 <h2 id="180">1.8.0<a class="headerlink" href="#180" title="Permanent link">&para;</a></h2>
 <h3 id="november-27-2026">November 27, 2026<a class="headerlink" href="#november-27-2026" title="Permanent link">&para;</a></h3>
 <p>ACA-Py Release 1.8.0 adds support for <a href="../features/ExternalSigners/">External Signers</a>, allowing private keys to be held outside of the ACA-Py wallet, for example in a Hardware Security Module (HSM) or a cloud Key Management Service (KMS). A plugin registers a signer under a provider name, and keys created with that provider are signed by the external signer, while all other keys continue to be signed in the wallet. A related fix keeps a key's metadata when a <code>kid</code> is assigned to or removed from the key.</p>
