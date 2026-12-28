@@ -507,7 +507,7 @@ class IndyCredxIssuer(IndyIssuer):
                     )
                     if not rev_reg_upd or not rev_reg_info:
                         LOGGER.warning(
-                            "Revocation registry missing, skipping update: {}",
+                            "Revocation registry missing, skipping update: %s",
                             revoc_reg_id,
                         )
                         delta = None

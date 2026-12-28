@@ -756,7 +756,9 @@ class TestLedgerRoutes(IsolatedAsyncioTestCase):
                 "taa_record": {"text": "text"},
                 "taa_required": True,
             }
-            result = await test_module.ledger_accept_taa(self.request)
+            with self.assertLogs(test_module.LOGGER, "INFO") as logs:
+                result = await test_module.ledger_accept_taa(self.request)
+            assert any("taa_required" in line for line in logs.output)
             json_response.assert_called_once_with({})
             self.ledger.accept_txn_author_agreement.assert_awaited_once_with(
                 {

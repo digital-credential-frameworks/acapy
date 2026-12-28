@@ -2347,7 +2347,7 @@ class AnonCredsRevocation:
 
             if not entry:
                 raise AnonCredsRevocationError(
-                    "Revocation list with id {rev_reg_def_id} not found"
+                    f"Revocation list with id {rev_reg_def_id} not found"
                 )
 
             pending: Optional[List[int]] = entry.value_json["pending"]
@@ -2400,7 +2400,7 @@ class AnonCredsRevocation:
 
         if not entry:
             raise AnonCredsRevocationError(
-                "Revocation list with id {rev_reg_def_id} not found"
+                f"Revocation list with id {rev_reg_def_id} not found"
             )
 
         value = entry.value_json

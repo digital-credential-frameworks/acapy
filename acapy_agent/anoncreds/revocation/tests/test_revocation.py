@@ -1733,8 +1733,9 @@ class TestAnonCredsRevocation(IsolatedAsyncioTestCase):
         mock_handle.replace = mock.CoroutineMock(return_value=None)
 
         # rev list entry not found
-        with self.assertRaises(test_module.AnonCredsRevocationError):
+        with self.assertRaises(test_module.AnonCredsRevocationError) as ctx:
             await self.revocation.mark_pending_revocations("test-rev-reg-id", int("200"))
+        assert "test-rev-reg-id" in str(ctx.exception)
 
         # valid
         await self.revocation.mark_pending_revocations("test-rev-reg-id", int("200"))
@@ -1781,10 +1782,11 @@ class TestAnonCredsRevocation(IsolatedAsyncioTestCase):
 
         # fetch is None
         async with self.profile.session() as session:
-            with self.assertRaises(test_module.AnonCredsRevocationError):
+            with self.assertRaises(test_module.AnonCredsRevocationError) as ctx:
                 await self.revocation.clear_pending_revocations(
                     session, rev_reg_def_id="test-rev-reg-id"
                 )
+            assert "test-rev-reg-id" in str(ctx.exception)
             # valid
             await self.revocation.clear_pending_revocations(
                 session, rev_reg_def_id="test-rev-reg-id"
