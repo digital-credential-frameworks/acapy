@@ -9360,8 +9360,7 @@ the repositories main page (under "Packages"). Additional information about the
 container image publication process can be found in the document <a href="https://github.com/hyperledger/aries-cloudagent-python/blob/main/ContainerImagesAndGithubActions.md">Container
 Images and Github Actions</a>.</p>
 <p>The ACA-Py container images are based on <a href="https://hub.docker.com/_/python">Python 3.6 and 3.9 <code>slim-bullseye</code>
-images</a>, and are designed to support <code>linux/386
-(x86)</code>, <code>linux/amd64 (x64)</code>, and <code>linux/arm64</code>. However, for this release, the
+images</a>, and are designed to support <code>linux/386 (x86)</code>, <code>linux/amd64 (x64)</code>, and <code>linux/arm64</code>. However, for this release, the
 publication of multi-architecture containers is disabled. We are working to
 enable that through the updating of some dependencies that lack that capability.
 There are two flavors of image built for each Python version. One contains only
@@ -10121,9 +10120,7 @@ Includes some cleanups of JSON-LD Verifiable Credentials and Verifiable Presenta
 <p>In order to inject the <code>BaseStorage</code> or <code>BaseWallet</code> interfaces, a <code>ProfileSession</code> must be used. Other interfaces can be injected at the <code>Profile</code> or <code>ProfileSession</code> level. This is obtained by awaiting <code>profile.session()</code> for the current <code>Profile</code> instance, or (preferably) using it as an async context manager:</p>
 </li>
 </ul>
-<p><code>python=
-async with profile.session() as session:
-   storage = session.inject(BaseStorage)</code></p>
+<p><code>python= async with profile.session() as session: storage = session.inject(BaseStorage)</code></p>
 <ul>
 <li>The <code>inject</code> method of a context is no longer <code>async</code>.</li>
 </ul>
