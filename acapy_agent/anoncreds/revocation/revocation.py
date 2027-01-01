@@ -2382,8 +2382,18 @@ class AnonCredsRevocation:
         txn: ProfileSession,
         rev_reg_def_id: str,
         crid_mask: Optional[list[int]] = None,
-    ) -> None:
-        """Clear pending revocations."""
+    ) -> list[int]:
+        """Clear pending revocations.
+
+        Args:
+            txn: The transaction to use
+            rev_reg_def_id: The revocation registry definition id
+            crid_mask: Credential revocation ids to clear; default all
+
+        Returns:
+            The credential revocation ids that are still pending
+
+        """
         # Accept both Askar and Kanon anoncreds sessions
         accepted = isinstance(
             txn, (AskarAnonCredsProfileSession, KanonAnonCredsProfileSession)
@@ -2404,19 +2414,20 @@ class AnonCredsRevocation:
             )
 
         value = entry.value_json
-        if crid_mask is None:
-            value["pending"] = None
-        else:
-            value["pending"] = set(value["pending"]) - set(crid_mask)
+        remaining = []
+        if crid_mask:
+            remaining = [crid for crid in value["pending"] or [] if crid not in crid_mask]
+        value["pending"] = remaining or None
 
         tags = entry.tags
-        tags["pending"] = "false"
+        tags["pending"] = "true" if remaining else "false"
         await txn.handle.replace(
             CATEGORY_REV_LIST,
             rev_reg_def_id,
             value_json=value,
             tags=tags,
         )
+        return remaining
 
     async def set_tails_file_public_uri(
         self, rev_reg_id: str, tails_public_uri: str

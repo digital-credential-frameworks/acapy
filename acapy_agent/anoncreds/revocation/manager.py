@@ -293,12 +293,13 @@ class RevocationManager:
         rrids = await revoc.get_revocation_lists_with_pending_revocations()
         async with self._profile.transaction() as txn:
             for rrid in rrids:
-                await revoc.clear_pending_revocations(
+                if purge and rrid not in purge:
+                    continue
+                remaining = await revoc.clear_pending_revocations(
                     txn,
                     rrid,
-                    crid_mask=[int(crid) for crid in (purge or {}).get(rrid, ())],
+                    crid_mask=[int(crid) for crid in (purge or {}).get(rrid) or ()],
                 )
-                remaining = await revoc.get_pending_revocations(rrid)
                 if remaining:
                     result[rrid] = remaining
                 notify.append(rrid)

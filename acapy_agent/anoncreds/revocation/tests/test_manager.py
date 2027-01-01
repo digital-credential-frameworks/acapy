@@ -9,6 +9,7 @@ from ....utils.testing import create_test_profile
 from ...issuer import AnonCredsIssuer
 from .. import manager as test_module
 from ..manager import RevocationManager, RevocationManagerError
+from ..revocation import CATEGORY_REV_LIST, AnonCredsRevocation
 
 TEST_DID = "LjgpST2rjsoxYegQDRm7EL"
 SCHEMA_NAME = "bc-reg"
@@ -388,6 +389,49 @@ class TestRevocationManager(IsolatedAsyncioTestCase):
                 REV_REG_ID: ["1", "2"],
                 f"{TEST_DID}:4:{CRED_DEF_ID}:CL_ACCUM:tag2": ["99"],
             }
+
+    async def test_clear_pending_in_wallet(self):
+        cases = [
+            # purge, returned, pending for REV_REG_ID, pending for the other registry
+            (None, {}, [], []),
+            ({REV_REG_ID: []}, {}, [], [7]),
+            ({REV_REG_ID: ["1"]}, {REV_REG_ID: [2, 3]}, [2, 3], [7]),
+        ]
+        for purge, returned, pending, other_pending in cases:
+            with self.subTest(purge=purge):
+                profile = await create_test_profile(
+                    settings={"wallet.type": "askar-anoncreds"}
+                )
+                async with profile.session() as session:
+                    for rev_reg_id, ids in ((REV_REG_ID, [1, 2, 3]), ("other", [7])):
+                        await session.handle.insert(
+                            CATEGORY_REV_LIST,
+                            rev_reg_id,
+                            value_json={"pending": ids},
+                            tags={"pending": "true"},
+                        )
+
+                with mock.patch.object(
+                    test_module, "notify_pending_cleared_event", mock.AsyncMock()
+                ):
+                    result = await RevocationManager(profile).clear_pending_revocations(
+                        purge
+                    )
+                assert result == returned
+
+                revoc = AnonCredsRevocation(profile)
+                assert await revoc.get_pending_revocations(REV_REG_ID) == pending
+                assert await revoc.get_pending_revocations("other") == other_pending
+                # registries with something left must still be found as pending
+                tagged = await revoc.get_revocation_lists_with_pending_revocations()
+                assert set(tagged) == {
+                    rev_reg_id
+                    for rev_reg_id, ids in (
+                        (REV_REG_ID, pending),
+                        ("other", other_pending),
+                    )
+                    if ids
+                }
 
     async def test_retrieve_records(self):
         session = await self.profile.session()
