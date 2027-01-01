@@ -113,8 +113,13 @@ class TimedRotatingFileMultiProcessHandler(BaseRotatingHandler):
         self.stream_lock = None
         self.lock_file = self._getLockFile()
         self.next_rollover_time = self.get_next_rollover_time()
-        if not self.next_rollover_time:
-            self.next_rollover_time = self.compute_next_rollover_time()
+        computed_rollover_time = self.compute_next_rollover_time()
+        # A later time in the lock file is from a longer interval. Don't wait for it.
+        if (
+            not self.next_rollover_time
+            or self.next_rollover_time > computed_rollover_time
+        ):
+            self.next_rollover_time = computed_rollover_time
             self.save_next_rollover_time()
 
     def _log2mylog(self, msg):
@@ -147,19 +152,15 @@ class TimedRotatingFileMultiProcessHandler(BaseRotatingHandler):
         next_time = None
         current_datetime = datetime.now()
         if self.when == "D":
-            next_datetime = current_datetime + timedelta(days=self.interval)
+            next_datetime = current_datetime + timedelta(seconds=self.interval)
             next_date = next_datetime.date()
             next_time = int(mod_time.mktime(next_date.timetuple()))
         elif self.when.startswith("W"):
-            days = 0
-            current_weekday = current_datetime.weekday()
-            if current_weekday == self.dayOfWeek:
-                days = self.interval + 7
-            elif current_weekday < self.dayOfWeek:
-                days = self.dayOfWeek - current_weekday
-            else:
-                days = 6 - current_weekday + self.dayOfWeek + 1
-            next_datetime = current_datetime + timedelta(days=days)
+            # The next matching weekday is the end of the first week of the interval
+            days = (self.dayOfWeek - current_datetime.weekday() - 1) % 7 + 1
+            next_datetime = current_datetime + timedelta(
+                days=days - 7, seconds=self.interval
+            )
             next_date = next_datetime.date()
             next_time = int(mod_time.mktime(next_date.timetuple()))
         else:
