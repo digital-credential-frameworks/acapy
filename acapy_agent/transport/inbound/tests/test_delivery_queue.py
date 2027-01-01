@@ -55,6 +55,7 @@ class TestDeliveryQueue(IsolatedAsyncioTestCase):
         assert queue.has_message_for_key("aaa")
         queue.expire_messages(ttl=-10)
         assert queue.has_message_for_key("aaa") is False
+        assert not queue.queue_by_key
 
     async def test_count_zero_with_no_items(self):
         queue = DeliveryQueue()

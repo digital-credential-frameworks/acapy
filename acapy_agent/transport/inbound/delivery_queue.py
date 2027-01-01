@@ -59,10 +59,12 @@ class DeliveryQueue:
         """
         ttl_seconds = ttl or self.ttl_seconds
         horizon = time.time() - ttl_seconds
-        for key in self.queue_by_key.keys():
+        for key in list(self.queue_by_key):
             self.queue_by_key[key] = [
                 wm for wm in self.queue_by_key[key] if not wm.older_than(horizon)
             ]
+            if not self.queue_by_key[key]:
+                del self.queue_by_key[key]
 
     def add_message(self, msg: OutboundMessage):
         """Add an OutboundMessage to delivery queue.

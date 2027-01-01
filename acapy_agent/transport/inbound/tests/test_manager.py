@@ -183,6 +183,44 @@ class TestInboundTransportManager(IsolatedAsyncioTestCase):
             mock_accept.assert_called_once_with(test_outbound)
         assert not mgr.undelivered_queue.has_message_for_key(test_verkey)
 
+    async def test_undelivered_messages_expire(self):
+        self.profile.context.update_settings({"transport.enable_undelivered_queue": True})
+        mgr = InboundTransportManager(self.profile, None)
+        await mgr.setup()
+        queue = mgr.undelivered_queue
+
+        def queue_message(verkey: str) -> OutboundMessage:
+            outbound = OutboundMessage(payload=None)
+            outbound.reply_to_verkey = verkey
+            assert mgr.return_undelivered(outbound)
+            return outbound
+
+        def age_messages(verkey: str):
+            for queued in queue.queue_by_key[verkey]:
+                queued.timestamp -= queue.ttl_seconds + 1
+
+        # an expired message is removed when another message is queued
+        queue_message("expired")
+        age_messages("expired")
+        queue_message("other")
+        assert list(queue.queue_by_key) == ["other"]
+
+        # an expired message is not delivered
+        queue_message("verkey")
+        age_messages("verkey")
+        recent = queue_message("verkey")
+        queue_message("verkey-2")
+        age_messages("verkey-2")
+        session = await mgr.create_session(
+            "http", can_respond=True, wire_format=mock.MagicMock()
+        )
+        session.add_reply_verkeys("verkey", "verkey-2")
+        with mock.patch.object(
+            session, "accept_response", return_value=True
+        ) as mock_accept:
+            mgr.process_undelivered(session)
+        mock_accept.assert_called_once_with(recent)
+
     async def test_return_undelivered_false(self):
         self.profile.context.update_settings(
             {"transport.enable_undelivered_queue": False}

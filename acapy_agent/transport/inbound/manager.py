@@ -219,6 +219,7 @@ class InboundTransportManager:
         session and could not be delivered via an outbound transport.
         """
         if self.undelivered_queue:
+            self.undelivered_queue.expire_messages()
             self.undelivered_queue.add_message(outbound)
             return True
         return False
@@ -231,6 +232,7 @@ class InboundTransportManager:
 
         """
         if session and session.can_respond and self.undelivered_queue:
+            self.undelivered_queue.expire_messages()
             for key in session.reply_verkeys:
                 for (
                     undelivered_message
